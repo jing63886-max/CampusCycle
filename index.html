@@ -3,40 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>CampusCycle - 校园二手物品AI智能交易与溯源管理系统</title>
+<title>CampusCycle V2.0 - 校园二手物品AI智能交易与溯源管理系统</title>
 <style>
-:root{--p:#2DB84B;--pl:#E8F5E9;--pd:#1B8A34;--a:#FF8C42;--al:#FFF3E0;--w:#fff;--bg:#F5F7F5;--t1:#1A1A1A;--t2:#666;--t3:#999;--bd:#eee;--red:#FF4757;--warn:#FFA502;--ok:#2ED573;--r:12px;--rs:8px;--th:56px;--hh:48px}
+:root{--p:#2DB84B;--pl:#E8F5E9;--pd:#1B8A34;--a:#FF8C42;--al:#FFF3E0;--w:#fff;--bg:#F4F8F4;--t1:#1A1A1A;--t2:#666;--t3:#999;--bd:#ECEFEC;--red:#FF4757;--warn:#FFA502;--ok:#2ED573;--blue:#42A5F5;--r:14px;--rs:10px;--th:56px;--hh:48px;--sh:0 2px 10px rgba(27,138,52,.06)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#e0e0e0;color:var(--t1);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#dcebe0,#cfd9e6 60%,#e5dccf);color:var(--t1);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 input,textarea,select,button{font-family:inherit;outline:none;border:none}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 
 /* Phone Frame */
 .pf{width:430px;max-width:100vw;height:100vh;max-height:932px;margin:0 auto;background:var(--bg);position:relative;overflow:hidden}
-@media(min-width:500px){body{display:flex;align-items:center;justify-content:center;min-height:100vh}.pf{border-radius:36px;border:8px solid #1a1a1a;height:90vh}}
+@media(min-width:500px){body{display:flex;align-items:center;justify-content:center;min-height:100vh}.pf{border-radius:36px;border:8px solid #1a1a1a;height:90vh;box-shadow:0 24px 60px rgba(0,0,0,.35)}}
 
 /* Pages */
 .pg{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:var(--bg);display:none;-webkit-overflow-scrolling:touch}
-.pg.on{display:block}
+.pg.on{display:block;animation:pgIn .22s ease}
+@keyframes pgIn{from{opacity:.4;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pg.on{animation:none}*{transition:none!important;animation:none!important}}
 .pg .inner{padding-bottom:calc(var(--th) + 16px)}
 .pg .inner.nt{padding-bottom:16px}
+.pg::-webkit-scrollbar{display:none}
 
-/* Header */
-.hd{height:var(--hh);background:var(--w);display:flex;align-items:center;padding:0 16px;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--bd)}
-.hd h2{font-size:17px;font-weight:700;flex:1;text-align:center}
-.hd .bk,.hd .rt{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:none;font-size:20px;color:var(--t1)}
+/* Header - 毛玻璃 */
+.hd{height:var(--hh);background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(0,0,0,.04)}
+.hd h2{font-size:17px;font-weight:700;flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd .bk,.hd .rt{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;font-size:20px;color:var(--t1);flex-shrink:0}
 
-/* Tab Bar */
-.tb{position:absolute;bottom:0;left:0;width:100%;height:var(--th);background:var(--w);display:flex;align-items:flex-start;padding-top:6px;border-top:1px solid var(--bd);z-index:200}
-.ti{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--t3);font-size:10px;padding:4px 0}
+/* Tab Bar - 毛玻璃 */
+.tb{position:absolute;bottom:0;left:0;width:100%;height:var(--th);background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:flex-start;padding-top:6px;border-top:1px solid rgba(0,0,0,.05);z-index:200}
+.ti{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--t3);font-size:10px;padding:4px 0;position:relative;transition:color .2s}
 .ti.on{color:var(--p)}
 .ti svg{width:22px;height:22px}
-.ti .pb{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));display:flex;align-items:center;justify-content:center;margin-top:-18px}
+.ti .pb{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 6px 16px rgba(45,184,75,.4);transition:transform .2s}
+.ti:active .pb{transform:scale(.92)}
 .ti .pb svg{color:var(--w);width:24px;height:24px}
+.ti .badge{position:absolute;top:0;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:600}
 
-/* Search */
-.sb{margin:8px 16px;height:38px;background:var(--bg);border-radius:19px;display:flex;align-items:center;padding:0 14px;gap:8px;cursor:pointer}
+/* Search bar */
+.sb{margin:10px 16px 6px;height:38px;background:var(--w);border-radius:19px;display:flex;align-items:center;padding:0 14px;gap:8px;cursor:pointer;box-shadow:var(--sh)}
 .sb svg{flex-shrink:0;color:var(--t3)}
 .sb span{color:var(--t3);font-size:13px;flex:1}
 
@@ -44,11 +49,12 @@ a{text-decoration:none;color:inherit}
 .ctg{display:flex;gap:12px;padding:10px 16px;overflow-x:auto}
 .ctg::-webkit-scrollbar{display:none}
 .ctg-i{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;cursor:pointer}
-.ctg-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.ctg-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s}
+.ctg-i:active .ctg-ic{transform:scale(.9)}
 .ctg-i span{font-size:11px;color:var(--t2);white-space:nowrap}
 
 /* Wanted Card */
-.wc{margin:0 16px 12px;padding:14px;background:linear-gradient(135deg,var(--p),#4CAF50);border-radius:var(--r);color:var(--w);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.wc{margin:4px 16px 12px;padding:14px;background:linear-gradient(135deg,var(--p),#4CAF50);border-radius:var(--r);color:var(--w);display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 6px 16px rgba(45,184,75,.25)}
 .wc h3{font-size:15px;font-weight:700}
 .wc p{font-size:11px;opacity:.85;margin-top:3px}
 
@@ -57,32 +63,38 @@ a{text-decoration:none;color:inherit}
 .st .m{font-size:11px;color:var(--t3);font-weight:400}
 
 /* Product Card */
-.pc{display:flex;gap:10px;padding:10px 16px;background:var(--w);margin:0 0 1px;cursor:pointer}
-.pc:active{background:#f9f9f9}
-.pc-img{width:100px;height:100px;border-radius:var(--rs);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--w)}
+.pc{display:flex;gap:10px;padding:10px;background:var(--w);margin:0 12px 10px;cursor:pointer;border-radius:var(--r);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s;position:relative}
+.pc:active{transform:scale(.985)}
+.pc-img{width:100px;height:100px;border-radius:var(--rs);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--w);position:relative;overflow:hidden}
 .pc-info{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:2px 0}
 .pc-info h4{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-price{font-size:16px;font-weight:700;color:var(--red)}
-.pc-tags{display:flex;gap:6px;align-items:center}
+.pc-price .drop{font-size:10px;background:var(--red);color:#fff;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px;font-weight:500}
+.pc-tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .tag{font-size:10px;padding:2px 6px;border-radius:4px;background:var(--pl);color:var(--pd)}
 .tag.a{background:var(--al);color:var(--a)}
-.pc-loc{font-size:11px;color:var(--t3)}
+.tag.gray{background:#f0f0f0;color:var(--t3)}
+.pc-loc{font-size:11px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sold-mask{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.sold-mask span{border:1.5px solid #fff;color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:13px;transform:rotate(-12deg)}
+
+/* Skeleton */
+.sk{display:flex;gap:10px;padding:10px;background:var(--w);margin:0 12px 10px;border-radius:var(--r)}
+.sk .b{background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:8px}
+@keyframes shimmer{to{background-position:-200% 0}}
 
 /* Form */
 .fm{padding:0 16px}
 .fm-g{margin-bottom:14px}
 .fm-g label{display:block;font-size:13px;font-weight:500;color:var(--t2);margin-bottom:6px}
 .fm-g input,.fm-g textarea,.fm-g select{width:100%;height:40px;padding:0 12px;border:1px solid var(--bd);border-radius:var(--rs);font-size:14px;background:var(--w);color:var(--t1)}
+.fm-g input:focus,.fm-g textarea:focus{border-color:var(--p)}
 .fm-g textarea{height:80px;padding:8px 12px;resize:none}
 .fm-g select{appearance:auto}
-
-/* Upload Area */
 .up{display:flex;gap:8px;flex-wrap:wrap}
-.up-item{width:72px;height:72px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--w);font-weight:600;position:relative}
+.up-item{width:72px;height:72px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--w);font-weight:600}
 .up-add{width:72px;height:72px;border:2px dashed var(--bd);border-radius:var(--rs);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;background:none;color:var(--t3);font-size:11px}
 .up-add svg{width:24px;height:24px}
-
-/* Radio Group */
 .rg{display:flex;gap:8px;flex-wrap:wrap}
 .rg label{display:flex;align-items:center;padding:6px 14px;border:1px solid var(--bd);border-radius:20px;font-size:13px;cursor:pointer;background:var(--w)}
 .rg input{display:none}
@@ -98,22 +110,23 @@ a{text-decoration:none;color:inherit}
 .ai-bar .dot{width:14px;height:14px;border-radius:50%;background:var(--p);border:2px solid var(--w);position:absolute;top:-3px}
 .ai-tip{font-size:11px;color:var(--t2);margin-top:6px;line-height:1.5}
 
-/* Detail Page */
+/* Detail */
 .dt-img{width:100%;height:280px;display:flex;align-items:center;justify-content:center;font-size:60px;color:var(--w);position:relative}
 .dt-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
-.dt-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5)}
+.dt-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
 .dt-dot.on{background:var(--w);width:18px;border-radius:3px}
 .dt-price{padding:12px 16px;background:var(--w)}
 .dt-price .now{font-size:28px;font-weight:700;color:var(--red)}
 .dt-price .now small{font-size:14px}
 .dt-price .ai-ref{display:inline-block;font-size:11px;background:var(--pl);color:var(--pd);padding:2px 8px;border-radius:4px;margin-left:8px}
+.dt-price .stock-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;margin-left:6px}
 .dt-ai{margin:8px 16px;padding:12px;background:var(--pl);border-radius:var(--r)}
 .dt-ai h4{font-size:13px;font-weight:600;color:var(--pd);margin-bottom:8px}
-.dt-info{margin:8px 16px;background:var(--w);border-radius:var(--r);overflow:hidden}
+.dt-info{margin:8px 16px;background:var(--w);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
 .dt-row{display:flex;justify-content:space-between;padding:10px 14px;font-size:13px;border-bottom:1px solid var(--bd)}
 .dt-row:last-child{border:none}
 .dt-row .lb{color:var(--t3)}
-.seller{margin:8px 16px;padding:12px;background:var(--w);border-radius:var(--r);display:flex;align-items:center;gap:10px}
+.seller{margin:8px 16px;padding:12px;background:var(--w);border-radius:var(--r);display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
 .seller-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--w)}
 .seller-info{flex:1}
 .seller-info h4{font-size:14px}
@@ -125,124 +138,153 @@ a{text-decoration:none;color:inherit}
 .trace-row{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;border-bottom:1px solid var(--bd)}
 .trace-row:last-child{border:none}
 .trace-btn{margin-top:8px;width:100%;height:36px;background:var(--p);color:var(--w);border-radius:var(--rs);font-size:13px;font-weight:500}
-.dt-bottom{position:sticky;bottom:0;background:var(--w);display:flex;align-items:center;padding:8px 16px;gap:8px;border-top:1px solid var(--bd)}
+.dt-bottom{position:sticky;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);display:flex;align-items:center;padding:8px 16px;gap:8px;border-top:1px solid var(--bd)}
 .dt-bottom .fav{width:40px;height:36px;background:none;display:flex;align-items:center;justify-content:center;font-size:20px}
 .dt-bottom .chat-btn{height:36px;padding:0 14px;border-radius:18px;background:var(--pl);color:var(--pd);font-size:13px;font-weight:500}
 .dt-bottom .bargain-btn{height:36px;padding:0 14px;border-radius:18px;background:var(--al);color:var(--a);font-size:13px;font-weight:500}
 .dt-bottom .buy-btn{flex:1;height:36px;border-radius:18px;background:linear-gradient(135deg,var(--p),var(--pd));color:var(--w);font-size:14px;font-weight:600}
+.dt-bottom .buy-btn:disabled{background:#ccc;cursor:not-allowed}
 
-/* Filter Tags */
+/* Filter / Sort */
 .ft{display:flex;gap:8px;padding:8px 16px;overflow-x:auto}
 .ft::-webkit-scrollbar{display:none}
 .ft button{flex-shrink:0;padding:6px 14px;border-radius:16px;font-size:12px;background:var(--w);color:var(--t2);border:1px solid var(--bd)}
 .ft button.on{background:var(--p);color:var(--w);border-color:var(--p)}
-
-/* Sort Bar */
 .sort{display:flex;padding:0 16px;border-bottom:1px solid var(--bd);background:var(--w)}
 .sort button{flex:1;height:36px;font-size:12px;color:var(--t2);background:none}
 .sort button.on{color:var(--p);font-weight:600}
 
-/* Wanted List */
-.wl-item{margin:0 16px 8px;padding:12px;background:var(--w);border-radius:var(--r)}
+/* Wanted list */
+.wl-item{margin:0 16px 8px;padding:12px;background:var(--w);border-radius:var(--r);box-shadow:var(--sh)}
 .wl-item h4{font-size:14px;font-weight:500}
 .wl-item p{font-size:12px;color:var(--t3);margin-top:4px}
 .wl-item .wl-ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .wl-item .wl-price{font-size:14px;font-weight:600;color:var(--red)}
 .wl-item .wl-btn{padding:5px 14px;border-radius:14px;background:var(--p);color:var(--w);font-size:12px}
 
-/* Order Tabs */
-.ot{display:flex;background:var(--w);border-bottom:1px solid var(--bd)}
-.ot button{flex:1;height:40px;font-size:13px;color:var(--t2);background:none}
-.ot button.on{color:var(--p);font-weight:600;border-bottom:2px solid var(--p)}
-
-/* Order Card */
-.oc{margin:8px 16px;padding:12px;background:var(--w);border-radius:var(--r)}
-.oc-hd{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
-.oc-hd .st-tag{font-weight:500}
-.oc-bd{display:flex;gap:10px}
-.oc-img{width:64px;height:64px;border-radius:var(--rs);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--w)}
-.oc-info{flex:1;font-size:13px}
-.oc-info h4{font-weight:500}
+/* Orders */
+.ot{display:flex;background:var(--w);border-bottom:1px solid var(--bd);position:sticky;top:var(--hh);z-index:40}
+.ot button{flex:1;height:40px;font-size:13px;color:var(--t2);background:none;border-bottom:2px solid transparent}
+.ot button.on{color:var(--p);font-weight:600;border-bottom-color:var(--p)}
+.oc{margin:8px 16px;padding:12px;background:var(--w);border-radius:var(--r);box-shadow:var(--sh)}
+.oc-hd{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;color:var(--t3)}
+.oc-hd .st-tag{font-weight:600}
+.oc-bd{display:flex;gap:10px;cursor:pointer}
+.oc-img{width:64px;height:64px;border-radius:var(--rs);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--w)}
+.oc-info{flex:1;font-size:13px;min-width:0}
+.oc-info h4{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oc-info .oc-price{color:var(--red);font-weight:600;margin-top:4px}
 .oc-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 .oc-ft button{padding:6px 16px;border-radius:16px;font-size:12px}
 .oc-ft .btn1{background:var(--w);color:var(--t2);border:1px solid var(--bd)}
 .oc-ft .btn2{background:var(--p);color:var(--w)}
 
+/* Logistics */
+.lg-steps{display:flex;margin:14px 16px;background:var(--w);border-radius:var(--r);padding:16px 8px;box-shadow:var(--sh)}
+.lg-step{flex:1;text-align:center;position:relative}
+.lg-step .c{width:26px;height:26px;border-radius:50%;background:var(--bd);color:var(--t3);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px;position:relative;z-index:1}
+.lg-step.done .c{background:var(--p);color:#fff}
+.lg-step.cur .c{background:var(--p);color:#fff;box-shadow:0 0 0 4px var(--pl)}
+.lg-step span{font-size:11px;color:var(--t3)}
+.lg-step.done span,.lg-step.cur span{color:var(--pd);font-weight:500}
+.lg-step::before{content:'';position:absolute;top:13px;left:-50%;width:100%;height:2px;background:var(--bd)}
+.lg-step.done::before,.lg-step.cur::before{background:var(--p)}
+.lg-step:first-child::before{display:none}
+.lg-tl{margin:8px 16px;background:var(--w);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.lg-tl-i{display:flex;gap:10px;padding:8px 0;position:relative}
+.lg-tl-i::before{content:'';width:2px;background:var(--bd);position:absolute;left:5px;top:24px;bottom:-8px}
+.lg-tl-i:last-child::before{display:none}
+.lg-tl-dot{width:12px;height:12px;border-radius:50%;background:var(--bd);flex-shrink:0;margin-top:3px}
+.lg-tl-i:first-child .lg-tl-dot{background:var(--p);box-shadow:0 0 0 3px var(--pl)}
+.lg-tl-c h5{font-size:13px;font-weight:500}
+.lg-tl-c p{font-size:11px;color:var(--t3);margin-top:2px}
+
 /* Profile */
 .profile-hd{padding:20px 16px;background:linear-gradient(135deg,var(--p),#4CAF50);color:var(--w);display:flex;align-items:center;gap:12px}
 .profile-av{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
 .profile-nm h3{font-size:18px;font-weight:700}
 .profile-nm p{font-size:12px;opacity:.85;margin-top:2px}
-.stats{display:flex;margin:-20px 16px 12px;background:var(--w);border-radius:var(--r);padding:14px 0;position:relative;z-index:1}
+.stats{display:flex;margin:-20px 16px 12px;background:var(--w);border-radius:var(--r);padding:14px 0;position:relative;z-index:1;box-shadow:var(--sh)}
 .stat-i{flex:1;text-align:center;cursor:pointer}
 .stat-i .n{font-size:18px;font-weight:700;color:var(--t1)}
 .stat-i .l{font-size:11px;color:var(--t3);margin-top:2px}
-.green-detail{margin:0 16px 12px;background:var(--w);border-radius:var(--r);overflow:hidden;display:none}
+.green-detail{margin:0 16px 12px;background:var(--w);border-radius:var(--r);overflow:hidden;display:none;box-shadow:var(--sh)}
 .green-detail.show{display:block}
 .green-detail h4{padding:10px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--bd)}
 .gd-item{display:flex;justify-content:space-between;padding:8px 14px;font-size:12px;border-bottom:1px solid var(--bd)}
 .gd-item:last-child{border:none}
 .gd-item .gd-add{color:var(--p);font-weight:500}
-.menu-list{margin:0 16px;background:var(--w);border-radius:var(--r);overflow:hidden}
-.menu-i{display:flex;align-items:center;padding:14px;border-bottom:1px solid var(--bd);cursor:pointer}
+.menu-list{margin:0 16px 12px;background:var(--w);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.menu-i{display:flex;align-items:center;padding:14px;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .15s}
+.menu-i:active{background:#f6f6f6}
 .menu-i:last-child{border:none}
 .menu-i svg{width:20px;height:20px;margin-right:10px;color:var(--t3)}
 .menu-i span{flex:1;font-size:14px}
-.menu-i .arr{color:var(--t3);font-size:14px}
-
-/* Radar */
-.radar-card{margin:8px 16px;padding:14px;background:var(--w);border-radius:var(--r)}
+.menu-i .cnt{flex:none;font-size:12px;color:var(--t3);margin-right:6px}
+.menu-i .arr{flex:none;color:var(--t3);font-size:14px}
+.radar-card{margin:8px 16px;padding:14px;background:var(--w);border-radius:var(--r);box-shadow:var(--sh)}
 .radar-card h4{font-size:14px;font-weight:600;margin-bottom:10px}
 .radar-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .radar-tags span{font-size:11px;padding:3px 10px;border-radius:12px;background:var(--pl);color:var(--pd)}
 
+/* Reviews */
+.rv-card{margin:8px 16px;padding:12px;background:var(--w);border-radius:var(--r);box-shadow:var(--sh)}
+.rv-hd{display:flex;align-items:center;gap:8px}
+.rv-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:600;flex-shrink:0}
+.rv-stars{color:var(--warn);font-size:13px;letter-spacing:1px}
+.rv-body{font-size:13px;color:var(--t1);margin-top:8px;line-height:1.5}
+.rv-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rv-tags span{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--pl);color:var(--pd)}
+.rv-meta{font-size:11px;color:var(--t3);margin-top:8px}
+
 /* Dashboard */
 .dash-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px}
-.dc{padding:12px;background:var(--w);border-radius:var(--r)}
+.dc{padding:12px;background:var(--w);border-radius:var(--r);box-shadow:var(--sh)}
 .dc .dc-v{font-size:20px;font-weight:700}
 .dc .dc-l{font-size:11px;color:var(--t3);margin-top:2px}
-.chart-card{margin:8px 16px;padding:14px;background:var(--w);border-radius:var(--r)}
+.chart-card{margin:8px 16px;padding:14px;background:var(--w);border-radius:var(--r);box-shadow:var(--sh)}
 .chart-card h4{font-size:14px;font-weight:600;margin-bottom:10px}
-.alert-list{margin:8px 16px}
+.alert-list{margin:0}
 .alert-i{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.alert-i:last-child{border:none}
 .alert-i .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.rank-list{margin:8px 16px;background:var(--w);border-radius:var(--r);overflow:hidden}
-.rank-i{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);font-size:13px}
+.rank-list{background:var(--w);border-radius:var(--r);overflow:hidden}
+.rank-i{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px}
 .rank-i:last-child{border:none}
-.rank-i .rk{width:20px;font-weight:700;color:var(--t3)}
+.rank-i .rk{width:24px;font-weight:700;color:var(--t3)}
 .rank-i .rk.t1{color:var(--red)}
 .rank-i .rk.t2{color:var(--a)}
 .rank-i .rk.t3{color:var(--warn)}
-.rank-i .rn{flex:1}
-.rank-i .rv{color:var(--red);font-weight:500}
+.rank-i .rn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-i .rv2{color:var(--red);font-weight:500}
 
 /* Chat */
-.chat-msgs{padding:8px 16px;min-height:60vh}
-.msg{display:flex;gap:8px;margin-bottom:12px}
+.chat-msgs{padding:8px 16px;min-height:55vh}
+.msg{display:flex;gap:8px;margin-bottom:12px;animation:msgIn .25s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .msg.me{flex-direction:row-reverse}
 .msg-av{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--w)}
-.msg-bubble{max-width:70%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.5}
-.msg:not(.me) .msg-bubble{background:var(--w);border-top-left-radius:4px}
+.msg-bubble{max-width:70%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.5;word-break:break-all}
+.msg:not(.me) .msg-bubble{background:var(--w);border-top-left-radius:4px;box-shadow:var(--sh)}
 .msg.me .msg-bubble{background:var(--pl);border-top-right-radius:4px}
+.msg-bubble .bg-tag{display:block;font-size:10px;color:var(--a);margin-bottom:2px;font-weight:600}
 .ai-card{margin:8px 16px;padding:10px 12px;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:var(--r);border-left:3px solid var(--p);font-size:12px;line-height:1.5}
 .ai-card strong{color:var(--pd)}
-.chat-input{position:sticky;bottom:0;background:var(--w);display:flex;align-items:center;padding:8px 16px;gap:8px;border-top:1px solid var(--bd)}
+.chat-input{position:sticky;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);display:flex;align-items:center;padding:8px 16px;gap:8px;border-top:1px solid var(--bd)}
 .chat-input input{flex:1;height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:18px;font-size:13px}
 .chat-input button{width:36px;height:36px;border-radius:50%;background:var(--p);color:var(--w);display:flex;align-items:center;justify-content:center}
 
 /* Modal */
-.modal-mask{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:500;display:none;align-items:flex-end;justify-content:center}
+.modal-mask{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:500;display:none;align-items:flex-end;justify-content:center}
 .modal-mask.on{display:flex}
-.modal{background:var(--w);border-radius:16px 16px 0 0;width:100%;max-width:430px;padding:16px;max-height:70vh;overflow-y:auto}
-.modal h3{font-size:16px;font-weight:700;margin-bottom:12px;text-align:center}
+.modal{background:var(--w);border-radius:16px 16px 0 0;width:100%;padding:16px;max-height:75vh;overflow-y:auto;animation:modalUp .25s ease}
+@keyframes modalUp{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.modal h3{font-size:16px;font-weight:700;text-align:center}
 .modal-close{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:none;font-size:18px;color:var(--t3);margin-left:auto}
-.modal .ai-sug{padding:10px;background:var(--pl);border-radius:var(--rs);font-size:13px;color:var(--pd);margin-bottom:12px}
+.modal .ai-sug{padding:10px;background:var(--pl);border-radius:var(--rs);font-size:13px;color:var(--pd);margin-bottom:12px;line-height:1.5}
 .modal .bargain-input{display:flex;gap:8px}
 .modal .bargain-input input{flex:1;height:40px;border:1px solid var(--bd);border-radius:20px;padding:0 14px;font-size:14px}
 .modal .bargain-input button{padding:0 20px;height:40px;border-radius:20px;background:var(--p);color:var(--w);font-size:14px;font-weight:500}
-
-/* Rating */
 .stars{display:flex;gap:8px;justify-content:center;margin:12px 0}
 .stars span{font-size:28px;cursor:pointer;color:var(--bd)}
 .stars span.on{color:var(--warn)}
@@ -250,8 +292,6 @@ a{text-decoration:none;color:inherit}
 .rate-tags span{padding:5px 12px;border-radius:14px;font-size:12px;background:var(--bg);color:var(--t2);cursor:pointer}
 .rate-tags span.on{background:var(--pl);color:var(--pd)}
 .modal .submit-btn{width:100%;height:40px;border-radius:20px;background:var(--p);color:var(--w);font-size:14px;font-weight:600;margin-top:12px}
-
-/* Trace Modal */
 .trace-tl{margin:12px 0}
 .trace-tl-i{display:flex;gap:10px;padding:8px 0;position:relative}
 .trace-tl-i::before{content:'';width:2px;background:var(--bd);position:absolute;left:9px;top:28px;bottom:-8px}
@@ -259,101 +299,113 @@ a{text-decoration:none;color:inherit}
 .trace-tl-dot{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--w)}
 .trace-tl-c h5{font-size:13px;font-weight:500}
 .trace-tl-c p{font-size:11px;color:var(--t3);margin-top:2px}
-
-/* Toast */
-.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:var(--w);padding:8px 20px;border-radius:20px;font-size:13px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none}
-.toast.show{opacity:1}
-
-/* Wanted Form Modal */
-.wf-modal .modal{max-height:80vh}
 .wf-modal .fm-g{margin-bottom:10px}
 
-/* Scrollbar hide */
-.pg::-webkit-scrollbar{display:none}
+/* Toast */
+.toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.78);color:var(--w);padding:8px 20px;border-radius:20px;font-size:13px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;max-width:85%;text-align:center}
+.toast.show{opacity:1}
 
-/* Loading spinner */
-.ld{display:inline-block;width:16px;height:16px;border:2px solid var(--bd);border-top-color:var(--p);border-radius:50%;animation:spin .6s linear infinite}
+/* Push banner - 降价推送 */
+.push{position:absolute;top:-90px;left:10px;right:10px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px;z-index:998;display:flex;gap:10px;align-items:center;transition:top .4s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+.push.show{top:10px}
+.push .push-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0}
+.push .push-c{flex:1;min-width:0}
+.push .push-c h5{font-size:13px;font-weight:600}
+.push .push-c h5 em{font-style:normal;color:var(--red)}
+.push .push-c p{font-size:11px;color:var(--t3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Ripple & confetti */
+.ripple{position:fixed;border-radius:50%;background:rgba(45,184,75,.25);transform:scale(0);animation:rip .6s linear;pointer-events:none;z-index:9999}
+@keyframes rip{to{transform:scale(8);opacity:0}}
+.confetti{position:absolute;width:8px;height:8px;z-index:997;pointer-events:none;border-radius:2px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(75vh) rotate(540deg);opacity:0}}
+
+/* Demo panel */
+.demo-fab{position:absolute;bottom:72px;right:12px;background:linear-gradient(135deg,#5C6BC0,#3949AB);color:#fff;padding:8px 12px;border-radius:20px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:300;cursor:pointer}
+.demo-menu{position:absolute;bottom:112px;right:12px;background:var(--w);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:301;display:none;overflow:hidden}
+.demo-menu.on{display:block}
+.demo-menu button{display:block;width:100%;text-align:left;padding:11px 16px;font-size:13px;background:none;border-bottom:1px solid var(--bd);color:var(--t1)}
+.demo-menu button:last-child{border:none}
+.empty{text-align:center;padding:48px 20px;color:var(--t3);font-size:13px}
+.empty .e-ic{font-size:40px;margin-bottom:10px}
+.ld{display:inline-block;width:16px;height:16px;border:2px solid var(--bd);border-top-color:var(--p);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* AI desc btn */
-.ai-desc-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;background:linear-gradient(135deg,var(--p),#66BB6A);color:var(--w);border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer}
+.ai-desc-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;background:linear-gradient(135deg,var(--p),#66BB6A);color:var(--w);border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer;margin-top:8px;box-shadow:0 0 12px rgba(45,184,75,.35)}
 </style>
 </head>
 <body>
 <div class="pf" id="app">
-<!-- Toast -->
 <div class="toast" id="toast"></div>
+<div class="push" id="push" onclick="onPushClick()"></div>
 
-<!-- ========== Tab Pages ========== -->
-<!-- Home -->
+<!-- ===== 首页 ===== -->
 <div class="pg on" id="pg-home">
 <div class="inner">
-<div class="sb" onclick="go('search')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>搜索二手物品...</span></div>
+<div class="sb" onclick="enterSearch('')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>搜索二手物品...</span></div>
 <div class="ctg" id="categories"></div>
 <div class="wc" onclick="go('wanted')"><div><h3>求购专区</h3><p>发布求购，精准匹配在售好物</p></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
-<div class="st">推荐好物<span class="m" style="cursor:pointer" onclick="go('search')">更多</span></div>
+<div class="st">推荐好物<span class="m" style="cursor:pointer" onclick="enterSearch('')">更多 ›</span></div>
 <div id="home-list"></div>
 </div>
 </div>
 
-<!-- Wanted -->
+<!-- ===== 求购 ===== -->
 <div class="pg" id="pg-wanted">
 <div class="inner">
-<div class="hd"><button class="bk" onclick="go('home')">←</button><h2>求购专区</h2><button class="rt" onclick="showWantedForm()">+</button></div>
-<div id="wanted-list"></div>
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>求购专区</h2><button class="rt" onclick="openModal('wanted')">＋</button></div>
+<div id="wanted-list" style="padding-top:8px"></div>
 </div>
 </div>
 
-<!-- Publish -->
+<!-- ===== 发布 ===== -->
 <div class="pg" id="pg-publish">
-<div class="inner nt">
-<div class="hd"><button class="bk" onclick="go('home')">←</button><h2>发布物品</h2><button class="rt"></button></div>
-<div class="fm">
+<div class="inner">
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>发布物品</h2><button class="rt"></button></div>
+<div class="fm" style="padding-top:10px">
 <div class="fm-g"><label>物品图片</label><div class="up" id="upload-area"><div class="up-add" onclick="addImage()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>添加</span></div></div></div>
-<div class="fm-g"><label>分类</label><select id="pub-cat" onchange="onCatChange()"><option value="">请选择分类</option><option>书籍教材</option><option>电子产品</option><option>生活用品</option><option>代步工具</option></select></div>
+<div class="fm-g"><label>分类</label><select id="pub-cat"><option value="">请选择分类</option><option>书籍教材</option><option>电子产品</option><option>生活用品</option><option>代步工具</option></select></div>
 <div class="fm-g"><label>标题</label><input id="pub-title" placeholder="请输入物品标题"></div>
 <div class="fm-g"><label>描述</label><textarea id="pub-desc" placeholder="请输入物品描述"></textarea><button class="ai-desc-btn" onclick="aiGenDesc()" id="ai-desc-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20 12a8 8 0 1 1-8-8"/></svg>AI生成描述</button></div>
 <div class="fm-g"><label>成色</label><div class="rg"><label><input type="radio" name="cond" value="全新"><span>全新</span></label><label><input type="radio" name="cond" value="几乎全新" checked><span>几乎全新</span></label><label><input type="radio" name="cond" value="轻微使用"><span>轻微使用</span></label><label><input type="radio" name="cond" value="明显使用"><span>明显使用</span></label></div></div>
-<div class="fm-g"><label>原价</label><input id="pub-orig" type="number" placeholder="请输入原价" oninput="aiPrice()"></div>
-<div class="fm-g"><label>售价</label><input id="pub-price" type="number" placeholder="请输入售价" oninput="aiPrice()"></div>
+<div style="display:flex;gap:10px"><div class="fm-g" style="flex:1"><label>原价</label><input id="pub-orig" type="number" placeholder="原价" oninput="aiPrice()"></div><div class="fm-g" style="flex:1"><label>售价</label><input id="pub-price" type="number" placeholder="售价" oninput="aiPrice()"></div><div class="fm-g" style="flex:1"><label>库存</label><input id="pub-stock" type="number" placeholder="件数" value="1" min="1"></div></div>
 <div id="ai-price-area" style="display:none"></div>
 <div class="fm-g"><label>交易方式</label><div class="rg"><label><input type="radio" name="trade" value="面交" checked><span>面交</span></label><label><input type="radio" name="trade" value="快递"><span>快递</span></label></div></div>
 <div class="fm-g"><label>校区</label><select id="pub-campus"><option>宝山校区</option><option>嘉定校区</option><option>延长校区</option></select></div>
-<button style="width:100%;height:44px;border-radius:22px;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;font-size:15px;font-weight:600;margin-top:8px" onclick="doPublish()">发布物品</button>
+<button style="width:100%;height:44px;border-radius:22px;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;font-size:15px;font-weight:600;margin:8px 0 16px;box-shadow:0 6px 16px rgba(45,184,75,.3)" onclick="doPublish()">发布物品</button>
 </div>
 </div>
 </div>
 
-<!-- Messages -->
+<!-- ===== 消息 ===== -->
 <div class="pg" id="pg-msg">
 <div class="inner">
-<div class="hd"><h2>消息</h2><button class="rt"></button></div>
+<div class="hd"><h2>消息</h2></div>
 <div id="msg-list" style="padding:8px 16px"></div>
 </div>
 </div>
 
-<!-- Profile -->
+<!-- ===== 我的 ===== -->
 <div class="pg" id="pg-me">
 <div class="inner">
 <div class="profile-hd">
-<div class="profile-av" style="position:relative">我<button onclick="toast('编辑资料功能开发中')" style="position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:var(--w);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--t2);border:1px solid var(--bd);cursor:pointer;padding:0">✎</button></div>
+<div class="profile-av" style="position:relative">我<button onclick="toast('编辑资料功能开发中');event.stopPropagation()" style="position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:var(--w);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--t2);border:1px solid var(--bd);cursor:pointer;padding:0">✎</button></div>
 <div class="profile-nm"><h3>校园用户</h3><p>宝山校区 · 计算机学院</p></div>
 </div>
-<div class="stats">
-<div class="stat-i" onclick="go('my-pub')"><div class="n">12</div><div class="l">发布数</div></div>
-<div class="stat-i"><div class="n">8</div><div class="l">成交数</div></div>
-<div class="stat-i"><div class="n">96</div><div class="l">信誉分</div></div>
-<div class="stat-i" onclick="toggleGreen()" style="position:relative"><div class="n" style="color:var(--p)">128</div><div class="l">绿色积分</div><span style="position:absolute;top:4px;right:4px;font-size:10px;color:var(--t3)">▼</span></div>
-</div>
+<div class="stats" id="me-stats"></div>
 <div class="green-detail" id="green-detail">
 <h4>积分明细</h4>
 <div class="gd-item"><span>交易获得</span><span style="display:flex;flex-direction:column;align-items:flex-end"><span class="gd-add">+5分</span><span style="font-size:10px;color:var(--t3)">今天 14:30</span></span></div>
 <div class="gd-item"><span>回收旧书</span><span style="display:flex;flex-direction:column;align-items:flex-end"><span class="gd-add">+3分</span><span style="font-size:10px;color:var(--t3)">昨天 09:15</span></span></div>
 <div class="gd-item"><span>首次发布</span><span style="display:flex;flex-direction:column;align-items:flex-end"><span class="gd-add">+10分</span><span style="font-size:10px;color:var(--t3)">3天前</span></span></div>
 <div class="gd-item"><span>好评奖励</span><span style="display:flex;flex-direction:column;align-items:flex-end"><span class="gd-add">+2分</span><span style="font-size:10px;color:var(--t3)">5天前</span></span></div>
-<div class="gd-item"><span>环保包装</span><span style="display:flex;flex-direction:column;align-items:flex-end"><span class="gd-add">+3分</span><span style="font-size:10px;color:var(--t3)">1周前</span></span></div>
 <div class="gd-item"><span>每日签到</span><span style="display:flex;flex-direction:column;align-items:flex-end"><span class="gd-add">+1分</span><span style="font-size:10px;color:var(--t3)">1周前</span></span></div>
-<div class="gd-item"><span>邀请好友</span><span style="display:flex;flex-direction:column;align-items:flex-end"><span class="gd-add">+5分</span><span style="font-size:10px;color:var(--t3)">2周前</span></span></div>
+</div>
+<div class="menu-list">
+<div class="menu-i" onclick="go('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg><span>我的订单</span><span class="arr">›</span></div>
+<div class="menu-i" onclick="go('favs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>我的收藏</span><span class="cnt" id="fav-cnt"></span><span class="arr">›</span></div>
+<div class="menu-i" onclick="go('history')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>浏览记录</span><span class="cnt" id="his-cnt"></span><span class="arr">›</span></div>
+<div class="menu-i" onclick="go('reviews')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><span>我的评价</span><span class="arr">›</span></div>
+<div class="menu-i" onclick="go('my-pub')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>我的发布</span><span class="arr">›</span></div>
 </div>
 <div class="radar-card">
 <h4>信誉画像</h4>
@@ -372,76 +424,106 @@ a{text-decoration:none;color:inherit}
 </svg>
 </div>
 <div class="menu-list">
-<div class="menu-i" onclick="go('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg><span>我的订单</span><span class="arr">›</span></div>
 <div class="menu-i" onclick="go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>数据看板</span><span class="arr">›</span></div>
-<div class="menu-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>隐私设置</span><span class="arr">›</span></div>
-<div class="menu-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>设置</span><span class="arr">›</span></div>
+<div class="menu-i" onclick="toast('隐私设置功能开发中')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>隐私设置</span><span class="arr">›</span></div>
+<div class="menu-i" onclick="toast('设置功能开发中')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>设置</span><span class="arr">›</span></div>
 </div>
 </div>
 </div>
 
-<!-- Tab Bar -->
+<!-- ===== Tab Bar ===== -->
 <div class="tb" id="tabbar">
-<button class="ti on" onclick="switchTab('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>首页</span></button>
-<button class="ti" onclick="switchTab('wanted')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>求购</span></button>
-<button class="ti" onclick="switchTab('publish')"><div class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><span>发布</span></button>
-<button class="ti" onclick="switchTab('msg')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>消息</span></button>
-<button class="ti" onclick="switchTab('me')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>我的</span></button>
+<button class="ti on" data-tab="home" onclick="switchTab('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>首页</span></button>
+<button class="ti" data-tab="wanted" onclick="switchTab('wanted')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>求购</span></button>
+<button class="ti" data-tab="publish" onclick="switchTab('publish')"><div class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><span>发布</span></button>
+<button class="ti" data-tab="msg" onclick="switchTab('msg')" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>消息</span><span class="badge" id="msg-badge" style="display:none"></span></button>
+<button class="ti" data-tab="me" onclick="switchTab('me')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>我的</span></button>
 </div>
 
-<!-- ========== Sub Pages ========== -->
-<!-- Search -->
+<!-- ===== 搜索 ===== -->
 <div class="pg" id="pg-search">
 <div class="inner nt">
-<div class="hd"><button class="bk" onclick="go('home')">←</button><div style="flex:1"><input id="search-input" style="width:100%;height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:16px;font-size:13px" value="考研数学" oninput="doSearch()"></div><button class="rt" style="font-size:13px;color:var(--p)" onclick="doSearch()">搜索</button></div>
+<div class="hd"><button class="bk" onclick="goBack()">←</button><div style="flex:1"><input id="search-input" style="width:100%;height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:16px;font-size:13px;background:var(--w)" placeholder="搜索物品名称或分类" oninput="doSearch()"></div><button class="rt" style="font-size:13px;color:var(--p)" onclick="doSearch()">搜索</button></div>
 <div class="ft" id="filter-tags">
 <button class="on" onclick="setFilter(this)">全部</button>
 <button onclick="setFilter(this)">书籍教材</button>
 <button onclick="setFilter(this)">电子产品</button>
+<button onclick="setFilter(this)">生活用品</button>
+<button onclick="setFilter(this)">代步工具</button>
 <button onclick="setFilter(this)">10-50元</button>
 <button onclick="setFilter(this)">50-100元</button>
 </div>
 <div class="sort" id="sort-bar">
-<button class="on" onclick="setSort(this)">综合</button>
-<button onclick="setSort(this)">最新</button>
-<button onclick="setSort(this)">价格↑</button>
-<button onclick="setSort(this)">价格↓</button>
+<button class="on" data-sort="default" onclick="setSort(this)">综合</button>
+<button data-sort="new" onclick="setSort(this)">最新</button>
+<button data-sort="asc" onclick="setSort(this)">价格↑</button>
+<button data-sort="desc" onclick="setSort(this)">价格↓</button>
 </div>
-<div id="search-results"></div>
+<div id="search-results" style="padding-top:8px"></div>
 </div>
-</div>
-
-<!-- Detail -->
-<div class="pg" id="pg-detail">
-<div class="inner nt" id="detail-content"></div>
 </div>
 
-<!-- Orders -->
+<!-- ===== 详情 ===== -->
+<div class="pg" id="pg-detail"><div class="inner nt" id="detail-content"></div></div>
+
+<!-- ===== 订单 ===== -->
 <div class="pg" id="pg-orders">
 <div class="inner">
-<div class="hd"><button class="bk" onclick="go('me')">←</button><h2>我的订单</h2><button class="rt"></button></div>
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>我的订单</h2><button class="rt"></button></div>
 <div class="ot" id="order-tabs">
-<button class="on" onclick="filterOrders(this,'all')">全部</button>
-<button onclick="filterOrders(this,'pay')">待支付</button>
-<button onclick="filterOrders(this,'ship')">待收货</button>
-<button onclick="filterOrders(this,'done')">已完成</button>
+<button class="on" data-f="all" onclick="filterOrders(this)">全部</button>
+<button data-f="pay" onclick="filterOrders(this)">待支付</button>
+<button data-f="paid" onclick="filterOrders(this)">待发货</button>
+<button data-f="ship" onclick="filterOrders(this)">待收货</button>
+<button data-f="done" onclick="filterOrders(this)">已完成</button>
 </div>
 <div id="order-list"></div>
 </div>
 </div>
 
-<!-- My Publications -->
-<div class="pg" id="pg-my-pub">
-<div class="inner">
-<div class="hd"><button class="bk" onclick="go('me')">←</button><h2>我的发布</h2><button class="rt" onclick="go('publish')">+</button></div>
-<div id="my-pub-list" style="padding:8px 16px"></div>
+<!-- ===== 物流 ===== -->
+<div class="pg" id="pg-logistics"><div class="inner nt" id="logistics-content"></div></div>
+
+<!-- ===== 收藏 ===== -->
+<div class="pg" id="pg-favs">
+<div class="inner nt">
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>我的收藏</h2><button class="rt"></button></div>
+<div id="fav-list" style="padding-top:8px"></div>
 </div>
 </div>
 
-<!-- Dashboard -->
+<!-- ===== 浏览记录 ===== -->
+<div class="pg" id="pg-history">
+<div class="inner nt">
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>浏览记录</h2><button class="rt" style="font-size:12px;color:var(--t3);width:auto;padding:0 4px" onclick="clearHistory()">清空</button></div>
+<div id="history-list" style="padding-top:8px"></div>
+</div>
+</div>
+
+<!-- ===== 我的评价 ===== -->
+<div class="pg" id="pg-reviews">
+<div class="inner nt">
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>我的评价</h2><button class="rt"></button></div>
+<div class="ot" id="review-tabs">
+<button class="on" data-f="in" onclick="filterReviews(this)">我收到的</button>
+<button data-f="out" onclick="filterReviews(this)">我发出的</button>
+</div>
+<div id="review-list"></div>
+</div>
+</div>
+
+<!-- ===== 我的发布 ===== -->
+<div class="pg" id="pg-my-pub">
+<div class="inner nt">
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>我的发布</h2><button class="rt" onclick="go('publish')">＋</button></div>
+<div id="my-pub-list" style="padding-top:8px"></div>
+</div>
+</div>
+
+<!-- ===== 数据看板 ===== -->
 <div class="pg" id="pg-dashboard">
 <div class="inner nt">
-<div class="hd"><button class="bk" onclick="go('me')">←</button><h2>数据看板</h2><button class="rt"></button></div>
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>数据看板</h2><button class="rt"></button></div>
 <div class="dash-cards">
 <div class="dc"><div class="dc-v" style="color:var(--p)">156</div><div class="dc-l">今日交易量</div></div>
 <div class="dc"><div class="dc-v" style="color:var(--a)">¥12,680</div><div class="dc-l">今日交易额</div></div>
@@ -479,39 +561,38 @@ a{text-decoration:none;color:inherit}
 </div></div>
 <div class="chart-card"><h4>热门物品排行 Top5</h4>
 <div class="rank-list">
-<div class="rank-i"><span class="rk t1">1</span><span class="rn">考研数学张宇全套</span><span class="rv">¥45</span><span style="font-size:11px;color:var(--t3);margin-left:8px">1,286次浏览</span></div>
-<div class="rank-i"><span class="rk t2">2</span><span class="rn">iPad Air 5 128G</span><span class="rv">¥2,800</span><span style="font-size:11px;color:var(--t3);margin-left:8px">983次浏览</span></div>
-<div class="rank-i"><span class="rk t3">3</span><span class="rn">索尼WH-1000XM4</span><span class="rv">¥680</span><span style="font-size:11px;color:var(--t3);margin-left:8px">856次浏览</span></div>
-<div class="rank-i"><span class="rk">4</span><span class="rn">捷安特自行车</span><span class="rv">¥350</span><span style="font-size:11px;color:var(--t3);margin-left:8px">742次浏览</span></div>
-<div class="rank-i"><span class="rk">5</span><span class="rn">罗技G304鼠标</span><span class="rv">¥85</span><span style="font-size:11px;color:var(--t3);margin-left:8px">621次浏览</span></div>
+<div class="rank-i"><span class="rk t1">1</span><span class="rn">考研数学张宇全套</span><span class="rv2">¥45</span><span style="font-size:11px;color:var(--t3);margin-left:8px">1,286次浏览</span></div>
+<div class="rank-i"><span class="rk t2">2</span><span class="rn">iPad Air 5 128G</span><span class="rv2">¥2,800</span><span style="font-size:11px;color:var(--t3);margin-left:8px">983次浏览</span></div>
+<div class="rank-i"><span class="rk t3">3</span><span class="rn">索尼WH-1000XM4</span><span class="rv2">¥680</span><span style="font-size:11px;color:var(--t3);margin-left:8px">856次浏览</span></div>
+<div class="rank-i"><span class="rk">4</span><span class="rn">捷安特自行车</span><span class="rv2">¥350</span><span style="font-size:11px;color:var(--t3);margin-left:8px">742次浏览</span></div>
+<div class="rank-i"><span class="rk">5</span><span class="rn">罗技G304鼠标</span><span class="rv2">¥85</span><span style="font-size:11px;color:var(--t3);margin-left:8px">621次浏览</span></div>
 </div></div>
 </div>
 </div>
 
-<!-- Chat -->
+<!-- ===== 聊天 ===== -->
 <div class="pg" id="pg-chat">
-<div class="inner nt">
-<div class="hd"><button class="bk" onclick="goBack()">←</button><h2 id="chat-name">学长小王</h2><button class="rt"></button></div>
-<div class="chat-msgs" id="chat-msgs"></div>
-<div class="ai-card" id="chat-ai-card"><strong>AI议价助手：</strong>根据该物品市场行情，建议还价 <strong>¥170-190</strong>，当前卖家定价略高于市场均价，有议价空间。</div>
-<div class="chat-input"><input id="chat-input" placeholder="输入消息..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/></svg></button></div>
+<div class="inner nt" style="display:flex;flex-direction:column;min-height:100%">
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2 id="chat-name">聊天</h2><button class="rt"></button></div>
+<div class="chat-msgs" id="chat-msgs" style="flex:1"></div>
+<div class="ai-card" id="chat-ai-card" style="display:none"></div>
+<div class="chat-input" id="chat-input-bar"><input id="chat-input" placeholder="输入消息..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/></svg></button></div>
 </div>
 </div>
 
-<!-- ========== Modals ========== -->
-<!-- Bargain Modal -->
+<!-- ===== 弹窗们 ===== -->
 <div class="modal-mask" id="modal-bargain">
 <div class="modal">
 <div style="display:flex;align-items:center;margin-bottom:8px"><h3 style="flex:1;margin:0">议价</h3><button class="modal-close" onclick="closeModal('bargain')">✕</button></div>
-<div class="ai-sug" id="bargain-ai-sug">AI议价助手将根据物品价格智能分析，给出合理还价建议。</div>
+<div class="ai-sug" id="bargain-ai-sug"></div>
 <div class="bargain-input"><input id="bargain-input" type="number" placeholder="输入你的出价"><button onclick="sendBargain()">发送</button></div>
 </div>
 </div>
 
-<!-- Rating Modal -->
 <div class="modal-mask" id="modal-rating">
 <div class="modal">
 <div style="display:flex;align-items:center;margin-bottom:8px"><h3 style="flex:1;margin:0">评价订单</h3><button class="modal-close" onclick="closeModal('rating')">✕</button></div>
+<div id="rate-item" style="text-align:center;font-size:13px;color:var(--t2)"></div>
 <div class="stars" id="rate-stars"></div>
 <div class="rate-tags" id="rate-tags"></div>
 <textarea id="rate-text" style="width:100%;height:60px;padding:8px;border:1px solid var(--bd);border-radius:var(--rs);font-size:13px;resize:none" placeholder="说说你的感受..."></textarea>
@@ -519,7 +600,6 @@ a{text-decoration:none;color:inherit}
 </div>
 </div>
 
-<!-- Trace Modal -->
 <div class="modal-mask" id="modal-trace">
 <div class="modal">
 <div style="display:flex;align-items:center;margin-bottom:8px"><h3 style="flex:1;margin:0">溯源验真</h3><button class="modal-close" onclick="closeModal('trace')">✕</button></div>
@@ -536,7 +616,6 @@ a{text-decoration:none;color:inherit}
 </div>
 </div>
 
-<!-- Wanted Form Modal -->
 <div class="modal-mask wf-modal" id="modal-wanted">
 <div class="modal">
 <div style="display:flex;align-items:center;margin-bottom:8px"><h3 style="flex:1;margin:0">发布求购</h3><button class="modal-close" onclick="closeModal('wanted')">✕</button></div>
@@ -550,191 +629,282 @@ a{text-decoration:none;color:inherit}
 </div>
 </div>
 
+<!-- 答辩演示控制台 -->
+<div class="demo-fab" onclick="document.getElementById('demo-menu').classList.toggle('on')">⚡ 答辩演示</div>
+<div class="demo-menu" id="demo-menu">
+<button onclick="demoPriceDrop()">📉 模拟收藏商品降价</button>
+<button onclick="demoShip()">📦 模拟卖家发货</button>
+<button onclick="demoReset()">🔄 重置演示数据</button>
 </div>
 
+</div>
 <script>
-// ========== DATA ==========
-const items=[
-{id:1,title:'考研数学张宇全套',price:45,orig:128,cond:'几乎全新',cat:'书籍教材',campus:'宝山校区',seller:0,color:'#42A5F5',icon:'📖',desc:'张宇考研数学全套，包含基础30讲、强化、真题大全解，几乎全新无笔记，附赠笔记本。',pubTime:3},
-{id:2,title:'iPad Air 5 128G',price:2800,orig:4799,cond:'轻微使用',cat:'电子产品',campus:'嘉定校区',seller:1,color:'#AB47BC',icon:'📱',desc:'iPad Air 5 星光色128G WiFi版，配有Apple Pencil二代和Smart Keyboard，贴有类纸膜。',trace:true,imei:'DLXR****8K7Q',brand:'Apple iPad Air 5 128G 星光色',channel:'Apple官方旗舰店',flows:1,pubTime:1},
-{id:3,title:'小米LED台灯',price:25,orig:79,cond:'几乎全新',cat:'生活用品',campus:'宝山校区',seller:0,color:'#FF8C42',icon:'💡',desc:'小米LED护眼台灯，三档调光，使用不到一个月，搬家出售。',pubTime:5},
-{id:4,title:'捷安特自行车',price:350,orig:1200,cond:'明显使用',cat:'代步工具',campus:'延长校区',seller:2,color:'#66BB6A',icon:'🚲',desc:'捷安特ATX660山地车，使用两年，刚换新内外胎，车况良好，可小刀。',pubTime:24},
-{id:5,title:'索尼WH-1000XM4耳机',price:680,orig:1999,cond:'几乎全新',cat:'电子产品',campus:'宝山校区',seller:2,color:'#2DB84B',icon:'🎧',desc:'索尼降噪耳机XM4，黑色，购于京东，保修期内，配件齐全，降噪效果极佳。',pubTime:2},
-{id:6,title:'四六级词汇书+真题',price:15,orig:68,cond:'轻微使用',cat:'书籍教材',campus:'嘉定校区',seller:1,color:'#EF5350',icon:'📚',desc:'新东方四六级词汇书+近5年真题全套，有少量笔记标注，内容完整。',pubTime:48},
-{id:7,title:'美的电风扇',price:40,orig:129,cond:'几乎全新',cat:'生活用品',campus:'延长校区',seller:0,color:'#26C6DA',icon:'🌀',desc:'美的落地电风扇，三档风速，带遥控器，使用一夏天，毕业低价出。',pubTime:72},
-{id:8,title:'罗技G304鼠标',price:85,orig:179,cond:'轻微使用',cat:'电子产品',campus:'宝山校区',seller:2,color:'#78909C',icon:'🖱️',desc:'罗技G304无线游戏鼠标，灰色，接收器在底部，续航约一个月。',pubTime:8}
-];
+// ================= CampusCycle V2.0 =================
+// 数据持久化 + 导航栈 + 库存 + 物流 + 收藏降价推送 + 评价 + 浏览记录
+const VER='cc_v2.0';
 const sellers=[
 {name:'学长小王',dept:'计算机学院',campus:'宝山校区',credit:'优秀',trades:32,rate:98,color:'#42A5F5'},
 {name:'毕业学姐李',dept:'文学院',campus:'嘉定校区',credit:'良好',trades:18,rate:95,color:'#AB47BC'},
 {name:'研一阿杰',dept:'数学学院',campus:'延长校区',credit:'优秀',trades:45,rate:99,color:'#66BB6A'}
 ];
-let wantedData=[
+function defaults(){
+const now=Date.now();
+return {
+ver:VER,
+points:128,
+items:[
+{id:1,title:'考研数学张宇全套',price:45,orig:128,cond:'几乎全新',cat:'书籍教材',campus:'宝山校区',seller:0,color:'#42A5F5',icon:'📖',desc:'张宇考研数学全套，包含基础30讲、强化、真题大全解，几乎全新无笔记，附赠笔记本。',pubTime:3,stock:2},
+{id:2,title:'iPad Air 5 128G',price:2800,orig:4799,cond:'轻微使用',cat:'电子产品',campus:'嘉定校区',seller:1,color:'#AB47BC',icon:'📱',desc:'iPad Air 5 星光色128G WiFi版，配有Apple Pencil二代和Smart Keyboard，贴有类纸膜。',trace:true,imei:'DLXR****8K7Q',brand:'Apple iPad Air 5 128G 星光色',channel:'Apple官方旗舰店',flows:1,pubTime:1,stock:1},
+{id:3,title:'小米LED台灯',price:25,orig:79,cond:'几乎全新',cat:'生活用品',campus:'宝山校区',seller:0,color:'#FF8C42',icon:'💡',desc:'小米LED护眼台灯，三档调光，使用不到一个月，搬家出售。',pubTime:5,stock:3},
+{id:4,title:'捷安特自行车',price:350,orig:1200,cond:'明显使用',cat:'代步工具',campus:'延长校区',seller:2,color:'#66BB6A',icon:'🚲',desc:'捷安特ATX660山地车，使用两年，刚换新内外胎，车况良好，可小刀。',pubTime:24,stock:1},
+{id:5,title:'索尼WH-1000XM4耳机',price:680,orig:1999,cond:'几乎全新',cat:'电子产品',campus:'宝山校区',seller:2,color:'#2DB84B',icon:'🎧',desc:'索尼降噪耳机XM4，黑色，购于京东，保修期内，配件齐全，降噪效果极佳。',pubTime:2,stock:1},
+{id:6,title:'四六级词汇书+真题',price:15,orig:68,cond:'轻微使用',cat:'书籍教材',campus:'嘉定校区',seller:1,color:'#EF5350',icon:'📚',desc:'新东方四六级词汇书+近5年真题全套，有少量笔记标注，内容完整。',pubTime:48,stock:5},
+{id:7,title:'美的电风扇',price:40,orig:129,cond:'几乎全新',cat:'生活用品',campus:'延长校区',seller:0,color:'#26C6DA',icon:'🌀',mine:true,desc:'美的落地电风扇，三档风速，带遥控器，使用一夏天，毕业低价出。',pubTime:72,stock:2},
+{id:8,title:'罗技G304鼠标',price:85,orig:179,cond:'轻微使用',cat:'电子产品',campus:'宝山校区',seller:2,color:'#78909C',icon:'🖱️',desc:'罗技G304无线游戏鼠标，灰色，接收器在底部，续航约一个月。',pubTime:8,stock:0}
+],
+wanted:[
 {id:1,title:'求购考研英语真题',desc:'希望买到近10年考研英语一真题，有解析优先',price:30,cat:'书籍教材',time:2},
 {id:2,title:'求购二手平板',desc:'用于看网课，iPad或安卓平板均可，预算有限',price:1500,cat:'电子产品',time:6},
 {id:3,title:'求购电热水壶',desc:'宿舍用，1.5L左右即可',price:30,cat:'生活用品',time:12},
 {id:4,title:'求购自行车',desc:'代步用，希望是捷安特或美利达',price:300,cat:'代步工具',time:24}
-];
-let orders=[
-{id:1,item:'考研数学张宇全套',price:45,status:'pay',img:'#42A5F5',icon:'📖',seller:'学长小王',cond:'几乎全新'},
-{id:2,item:'iPad Air 5 128G',price:2800,status:'ship',img:'#AB47BC',icon:'📱',seller:'毕业学姐李',cond:'轻微使用'},
-{id:3,item:'小米LED台灯',price:25,status:'done',img:'#FF8C42',icon:'💡',seller:'学长小王',cond:'几乎全新'},
-{id:4,item:'索尼WH-1000XM4耳机',price:680,status:'done',img:'#2DB84B',icon:'🎧',seller:'研一阿杰',cond:'几乎全新'}
-];
-let imgCount=0,currentDetail=0,imgIdx=0,currentOrderFilter='all',prevPage='home';
-let favItems=new Set();
-let currentChatSellerIdx=-1;
-
-// ========== HELPERS ==========
-function relTime(hours){
-if(hours<1)return Math.round(hours*60)+'分钟前';
-if(hours<24)return Math.round(hours)+'小时前';
-if(hours<48)return'昨天';
-if(hours<72)return'前天';
-return Math.round(hours/24)+'天前';
+],
+orders:[
+{id:10001,itemId:1,title:'考研数学张宇全套',price:45,status:'pay',color:'#42A5F5',icon:'📖',seller:'学长小王',cond:'几乎全新',ts:now-3600e3,logi:[{text:'订单已创建，等待买家支付',ts:now-3600e3}]},
+{id:10002,itemId:2,title:'iPad Air 5 128G',price:2800,status:'paid',color:'#AB47BC',icon:'📱',seller:'毕业学姐李',cond:'轻微使用',ts:now-86400e3,logi:[{text:'订单已创建，等待买家支付',ts:now-86400e3},{text:'买家已付款 ¥2800，资金由平台担保托管',ts:now-86000e3},{text:'已通知卖家发货',ts:now-86000e3}]},
+{id:10003,itemId:5,title:'索尼WH-1000XM4耳机',price:680,status:'ship',color:'#2DB84B',icon:'🎧',seller:'研一阿杰',cond:'几乎全新',ts:now-2*86400e3,logi:[{text:'订单已创建，等待买家支付',ts:now-2*86400e3},{text:'买家已付款 ¥680，资金由平台担保托管',ts:now-2*86400e3+600e3},{text:'卖家已发货 · 圆通速递 YT7468291035',ts:now-86400e3},{text:'包裹运输中：上海转运中心已发出',ts:now-43200e3},{text:'包裹已到达宝山校区驿站，等待签收',ts:now-7200e3}]},
+{id:10004,itemId:3,title:'小米LED台灯',price:25,status:'done',color:'#FF8C42',icon:'💡',seller:'学长小王',cond:'几乎全新',ts:now-5*86400e3,logi:[{text:'订单已创建',ts:now-5*86400e3},{text:'买家已付款 ¥25，资金由平台担保托管',ts:now-5*86400e3+300e3},{text:'双方约定校内面交',ts:now-4*86400e3},{text:'买家已确认收货，交易完成，资金已解冻给卖家',ts:now-4*86400e3+3600e3}]}
+],
+favs:{},
+history:[],
+reviews:[
+{id:1,dir:'in',from:'学长小王',color:'#42A5F5',item:'美的电风扇',stars:5,tags:['物品完好','态度友好'],text:'风扇很新，学弟人也爽快，面交很顺利！',ts:now-3*86400e3},
+{id:2,dir:'in',from:'研一阿杰',color:'#66BB6A',item:'二手教材一批',stars:4,tags:['描述真实'],text:'书的成色和描述一致，就是约时间稍微久了点。',ts:now-9*86400e3},
+{id:3,dir:'out',to:'学长小王',color:'#42A5F5',item:'小米LED台灯',stars:5,tags:['物品完好','性价比高'],text:'台灯几乎全新，卖家人很好，推荐！',ts:now-4*86400e3}
+],
+chats:{
+'学长小王':{name:'学长小王',color:'#42A5F5',itemId:1,unread:0,last:now-600e3,msgs:[
+{me:true,text:'你好，这个考研数学还在吗？',ts:now-1200e3},
+{me:false,text:'在的，可以面交',ts:now-1100e3},
+{me:true,text:'可以便宜点吗？',ts:now-900e3},
+{me:false,text:'价格已经很实惠了，可以小刀',ts:now-600e3}]},
+'毕业学姐李':{name:'毕业学姐李',color:'#AB47BC',itemId:2,unread:1,last:now-600e3,msgs:[
+{me:true,text:'学姐，iPad还能再便宜点吗？',ts:now-3600e3},
+{me:false,text:'已经很低啦，配件都送你',ts:now-600e3}]}
+},
+notices:[{text:'欢迎使用 CampusCycle V2.0！发布闲置即可获得绿色积分',ts:now-86400e3,unread:0}]
+};
 }
+let S;
+function save(){try{localStorage.setItem('campuscycle_v2',JSON.stringify(S))}catch(e){}}
+function load(){
+try{const d=JSON.parse(localStorage.getItem('campuscycle_v2'));if(d&&d.ver===VER)return d}catch(e){}
+return null;
+}
+S=load()||defaults();save();
 
-// ========== NAV ==========
-function switchTab(name){
+// ============ 工具 ============
+function byId(id){return S.items.find(i=>i.id===id)}
+function sellerOf(it){return it.mine?{name:'我（校园用户）',dept:'计算机学院',credit:'优秀',trades:8,rate:96,color:'#2DB84B'}:sellers[it.seller]}
+function relTime(h){if(h<1)return Math.max(1,Math.round(h*60))+'分钟前';if(h<24)return Math.round(h)+'小时前';if(h<48)return'昨天';if(h<72)return'前天';return Math.round(h/24)+'天前'}
+function fmtTs(ts){const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function ago(ts){const m=(Date.now()-ts)/60000;if(m<1)return'刚刚';if(m<60)return Math.round(m)+'分钟前';if(m<1440)return Math.round(m/60)+'小时前';return Math.round(m/1440)+'天前'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function aiRefOf(it){return Math.round(it.price*(0.95+(it.id%7)/100))||1}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2200)}
+
+// ============ 导航（导航栈，修复返回逻辑） ============
+const TABS=['home','wanted','publish','msg','me'];
+let navStack=[],currentPage='home',scrollPos={};
+function go(name,push=true){
+const cur=document.getElementById('pg-'+currentPage);
+if(cur)scrollPos[currentPage]=cur.scrollTop;
+if(push&&name!==currentPage)navStack.push(currentPage);
+currentPage=name;
 document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
-document.getElementById('pg-'+name).classList.add('on');
-document.getElementById('tabbar').style.display='flex';
-document.querySelectorAll('.ti').forEach((t,i)=>{t.classList.toggle('on',['home','wanted','publish','msg','me'][i]===name)});
+const pg=document.getElementById('pg-'+name);
+pg.classList.add('on');
+document.getElementById('tabbar').style.display=TABS.includes(name)?'flex':'none';
+document.querySelectorAll('.ti').forEach(t=>t.classList.toggle('on',t.dataset.tab===name));
+const hooks={detail:renderDetail,search:doSearch,orders:renderOrders,chat:renderChat,wanted:renderWanted,msg:renderMsgList,'my-pub':renderMyPub,favs:renderFavs,history:renderHistory,reviews:renderReviews,logistics:renderLogistics,me:renderMe};
+if(hooks[name])hooks[name]();
+pg.scrollTop=(name==='detail'||name==='chat')?(name==='chat'?pg.scrollHeight:0):(scrollPos[name]||0);
 }
-function go(name){
-const tabPages=['home','wanted','publish','msg','me'];
-if(name!=='detail'&&name!=='chat')prevPage=name;
-document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
-document.getElementById('pg-'+name).classList.add('on');
-document.getElementById('tabbar').style.display=tabPages.includes(name)?'flex':'none';
-if(name==='detail')renderDetail();
-if(name==='search')doSearch();
-if(name==='orders')renderOrders();
-if(name==='chat')renderChat();
-if(name==='wanted')renderWanted();
-if(name==='msg')renderMsgList();
-if(name==='my-pub')renderMyPub();
-}
-function goBack(){
-if(prevPage&&prevPage!=='home')go(prevPage);
-else go('home');
+function switchTab(name){navStack=[];go(name,false)}
+function goBack(){go(navStack.pop()||'home',false)}
+
+// ============ 通用商品卡片 ============
+function itemCard(it,extra){
+const s=sellerOf(it);
+const sold=it.stock<=0;
+const fav=S.favs[it.id];
+const drop=fav&&it.price<fav.price?`<span class="drop">降¥${fav.price-it.price}</span>`:'';
+return `<div class="pc" onclick="openDetail(${it.id})">
+<div class="pc-img" style="background:linear-gradient(135deg,${it.color},${it.color}cc)">${it.icon}${sold?'<div class="sold-mask"><span>已售罄</span></div>':''}</div>
+<div class="pc-info"><h4>${esc(it.title)}</h4><div class="pc-price">¥${it.price}${drop}</div>
+<div class="pc-tags"><span class="tag">${it.cond}</span><span class="tag a">${it.cat}</span>${sold?'<span class="tag gray">已售罄</span>':`<span class="tag gray">库存${it.stock}</span>`}</div>
+<div class="pc-loc">${extra!==undefined?extra:`${it.campus} · ${s.name} · ${relTime(it.pubTime)}`}</div></div></div>`;
 }
 
-// ========== TOAST ==========
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
-
-// ========== CATEGORIES ==========
+// ============ 首页 ============
 function renderCats(){
 const cats=[{n:'书籍教材',c:'#42A5F5',i:'📖'},{n:'电子产品',c:'#AB47BC',i:'📱'},{n:'生活用品',c:'#FF8C42',i:'🏠'},{n:'代步工具',c:'#66BB6A',i:'🚲'}];
-document.getElementById('categories').innerHTML=cats.map(c=>`<button class="ctg-i" onclick="searchCat('${c.n}')"><div class="ctg-ic" style="background:${c.c}20">${c.i}</div><span>${c.n}</span></button>`).join('');
+document.getElementById('categories').innerHTML=cats.map(c=>`<button class="ctg-i" onclick="enterSearch('${c.n}')"><div class="ctg-ic" style="background:${c.c}20">${c.i}</div><span>${c.n}</span></button>`).join('');
 }
-function searchCat(cat){document.getElementById('search-input').value=cat;go('search')}
-
-// ========== HOME LIST ==========
-function renderHome(){
-document.getElementById('home-list').innerHTML=items.map(it=>`<div class="pc" onclick="openDetail(${it.id})"><div class="pc-img" style="background:linear-gradient(135deg,${it.color},${it.color}cc)">${it.icon}</div><div class="pc-info"><h4>${it.title}</h4><div class="pc-price">¥${it.price}</div><div class="pc-tags"><span class="tag">${it.cond}</span><span class="tag a">${it.cat}</span></div><div class="pc-loc">${it.campus} · ${sellers[it.seller].name} · ${relTime(it.pubTime)}</div></div></div>`).join('');
+function renderHome(){document.getElementById('home-list').innerHTML=S.items.map(it=>itemCard(it)).join('')}
+function homeSkeleton(){
+document.getElementById('home-list').innerHTML=Array(4).fill(`<div class="sk"><div class="b" style="width:100px;height:100px"></div><div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:4px 0"><div class="b" style="height:14px;width:80%"></div><div class="b" style="height:16px;width:40%"></div><div class="b" style="height:12px;width:60%"></div></div></div>`).join('');
+setTimeout(renderHome,450);
 }
 
-// ========== DETAIL ==========
-function openDetail(id){currentDetail=id;imgIdx=0;go('detail')}
+// ============ 搜索（关键词+筛选+排序 全部生效） ============
+function enterSearch(q){document.getElementById('search-input').value=q||'';go('search')}
+let currentSort='default';
+function setSort(el){document.querySelectorAll('#sort-bar button').forEach(b=>b.classList.remove('on'));el.classList.add('on');currentSort=el.dataset.sort;doSearch()}
+function setFilter(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');doSearch()}
+function doSearch(){
+const q=document.getElementById('search-input').value.trim().toLowerCase();
+const f=document.querySelector('#filter-tags button.on');
+const ft=f?f.textContent:'全部';
+let r=S.items.filter(it=>!q||it.title.toLowerCase().includes(q)||it.cat.includes(q)||(it.desc||'').toLowerCase().includes(q));
+if(ft==='10-50元')r=r.filter(it=>it.price>=10&&it.price<=50);
+else if(ft==='50-100元')r=r.filter(it=>it.price>=50&&it.price<=100);
+else if(ft!=='全部')r=r.filter(it=>it.cat===ft);
+r=r.slice();
+if(currentSort==='asc')r.sort((a,b)=>a.price-b.price);
+else if(currentSort==='desc')r.sort((a,b)=>b.price-a.price);
+else if(currentSort==='new')r.sort((a,b)=>(a.pubTime??0)-(b.pubTime??0));
+document.getElementById('search-results').innerHTML=r.length?r.map(it=>itemCard(it)).join(''):'<div class="empty"><div class="e-ic">🔍</div>没有找到相关物品<br>换个关键词试试，或去求购专区发布需求</div>';
+}
+
+// ============ 详情（按 id 查找，修复错位bug；含库存/售罄） ============
+let currentDetail=null,imgIdx=0;
+function openDetail(id){
+currentDetail=id;imgIdx=0;
+// 浏览记录
+S.history=S.history.filter(h=>h.id!==id);
+S.history.unshift({id:id,ts:Date.now()});
+if(S.history.length>50)S.history.length=50;
+save();
+go('detail');
+}
 function renderDetail(){
-const it=items[currentDetail];if(!it)return;
-const s=sellers[it.seller];
+const it=byId(currentDetail);
+const box=document.getElementById('detail-content');
+if(!it){box.innerHTML='<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>物品详情</h2><button class="rt"></button></div><div class="empty"><div class="e-ic">🫥</div>该物品已下架或不存在</div>';return}
+const s=sellerOf(it);
 const imgs=[it.color,it.color+'bb',it.color+'99'];
 const dots=imgs.map((_,i)=>`<div class="dt-dot${i===imgIdx?' on':''}" onclick="switchImg(${i})"></div>`).join('');
+const aiRef=aiRefOf(it);
+const sold=it.stock<=0;
 const trendSvg=`<svg viewBox="0 0 240 60" width="100%" height="60"><polyline points="10,45 50,40 90,35 130,25 170,30 210,20 230,22" fill="none" stroke="var(--p)" stroke-width="1.5"/><polyline points="10,45 50,40 90,35 130,25 170,30 210,20 230,22 230,55 10,55" fill="url(#dg)" stroke="none"/><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(45,184,75,0.2)"/><stop offset="100%" stop-color="rgba(45,184,75,0)"/></linearGradient></defs></svg>`;
-const aiRef=Math.round(it.price*(0.9+Math.random()*0.2));
-const bargainLow=Math.round(it.price*0.8);
-const bargainHigh=Math.round(it.price*0.95);
-const bargainStart=Math.round((bargainLow+bargainHigh)/2);
 let traceHtml='';
 if(it.trace){
 traceHtml=`<div class="trace"><div class="trace-hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>已认证溯源</span></div><div class="trace-row"><span class="lb">品牌型号</span><span>${it.brand}</span></div><div class="trace-row"><span class="lb">IMEI/序列号</span><span>${it.imei}</span></div><div class="trace-row"><span class="lb">购买渠道</span><span>${it.channel}</span></div><div class="trace-row"><span class="lb">流转次数</span><span>${it.flows}次</span></div><button class="trace-btn" onclick="openModal('trace')">扫码验真</button></div>`;
 }
-const sameDeptTag=s.dept==='计算机学院'?`<span class="seller-tag" style="background:var(--pl);color:var(--pd)">同院系</span>`:'';
-const favOn=favItems.has(it.id);
-document.getElementById('detail-content').innerHTML=`
+const sameDept=(!it.mine&&s.dept==='计算机学院')?'<span class="seller-tag" style="background:var(--pl);color:var(--pd)">同院系</span>':'';
+const favOn=!!S.favs[it.id];
+const stockTag=sold?'<span class="stock-tag" style="background:#f0f0f0;color:var(--t3)">已售罄</span>':`<span class="stock-tag" style="background:var(--al);color:var(--a)">库存 ${it.stock} 件</span>`;
+const buyBtn=it.mine?'<button class="buy-btn" disabled>这是我发布的物品</button>':(sold?'<button class="buy-btn" disabled>已售罄</button>':`<button class="buy-btn" onclick="buyNow(${it.id})">立即购买</button>`);
+box.innerHTML=`
 <div class="hd"><button class="bk" onclick="goBack()">←</button><h2>物品详情</h2><button class="rt"></button></div>
-<div class="dt-img" style="background:linear-gradient(135deg,${imgs[imgIdx]},${it.color})">${it.icon}<div class="dt-dots">${dots}</div><div style="position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;cursor:pointer" onclick="switchImg(${(imgIdx-1+imgs.length)%imgs.length})">‹</div><div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;cursor:pointer" onclick="switchImg(${(imgIdx+1)%imgs.length})">›</div></div>
-<div class="dt-price"><span class="now"><small>¥</small>${it.price}</span><span class="ai-ref">AI参考价：¥${aiRef}</span></div>
-<div class="dt-ai"><h4>📊 动态定价分析</h4><div style="margin-bottom:8px">${trendSvg}</div><div class="ai-tip">价格走势：近7天该品类价格稳定<br>定价分析：该价格${it.price<aiRef?'低于':'接近'}市场均价${Math.abs(Math.round((it.price-aiRef)/aiRef*100))}%，${it.price<aiRef?'性价比高':'定价合理'}<br>最佳交易时机：${new Date().getMonth()>=5&&new Date().getMonth()<=7?'当前为毕业季，二手物品供应充足，适合入手':'开学季临近，部分品类可能涨价'}</div></div>
-<div class="dt-info"><div class="dt-row"><span class="lb">成色</span><span>${it.cond}</span></div><div class="dt-row"><span class="lb">分类</span><span>${it.cat}</span></div><div class="dt-row"><span class="lb">校区</span><span>${it.campus}</span></div><div class="dt-row"><span class="lb">交易方式</span><span>面交</span></div><div class="dt-row"><span class="lb">原价</span><span>¥${it.orig}</span></div><div class="dt-row"><span class="lb">发布时间</span><span>${relTime(it.pubTime)}</span></div></div>
-<div style="padding:12px 16px;font-size:13px;line-height:1.6;color:var(--t2)">${it.desc}</div>
-<div class="seller"><div class="seller-av" style="background:${s.color}">${s.name[0]}</div><div class="seller-info"><h4>${s.name}</h4><p>${s.dept} · 交易${s.trades}笔 · 好评${s.rate}%</p></div>${sameDeptTag}<span class="seller-tag" style="background:${s.credit==='优秀'?'var(--pl)':'var(--al)'};color:${s.credit==='优秀'?'var(--pd)':'var(--a)'}">${s.credit}</span></div>
+<div class="dt-img" style="background:linear-gradient(135deg,${imgs[imgIdx]},${it.color})">${it.icon}<div class="dt-dots">${dots}</div>
+<div style="position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;cursor:pointer" onclick="switchImg(${(imgIdx-1+3)%3})">‹</div>
+<div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;cursor:pointer" onclick="switchImg(${(imgIdx+1)%3})">›</div></div>
+<div class="dt-price"><span class="now"><small>¥</small>${it.price}</span><span class="ai-ref">AI参考价：¥${aiRef}</span>${stockTag}<div style="font-size:16px;font-weight:600;margin-top:6px">${esc(it.title)}</div></div>
+<div class="dt-ai"><h4>📊 动态定价分析</h4><div style="margin-bottom:8px">${trendSvg}</div><div class="ai-tip">价格走势：近7天该品类价格稳定<br>定价分析：该价格${it.price<aiRef?'低于':'接近'}市场均价${Math.abs(Math.round((it.price-aiRef)/aiRef*100))}%，${it.price<aiRef?'性价比高':'定价合理'}<br>最佳交易时机：当前为毕业季，二手物品供应充足，适合入手</div></div>
+<div class="dt-info"><div class="dt-row"><span class="lb">成色</span><span>${it.cond}</span></div><div class="dt-row"><span class="lb">分类</span><span>${it.cat}</span></div><div class="dt-row"><span class="lb">校区</span><span>${it.campus}</span></div><div class="dt-row"><span class="lb">库存</span><span>${sold?'已售罄':it.stock+' 件'}</span></div><div class="dt-row"><span class="lb">原价</span><span>¥${it.orig}</span></div><div class="dt-row"><span class="lb">发布时间</span><span>${relTime(it.pubTime)}</span></div></div>
+<div style="padding:12px 16px;font-size:13px;line-height:1.6;color:var(--t2)">${esc(it.desc)}</div>
+<div class="seller"><div class="seller-av" style="background:${s.color}">${s.name[0]}</div><div class="seller-info"><h4>${s.name}</h4><p>${s.dept} · 交易${s.trades}笔 · 好评${s.rate}%</p></div>${sameDept}<span class="seller-tag" style="background:${s.credit==='优秀'?'var(--pl)':'var(--al)'};color:${s.credit==='优秀'?'var(--pd)':'var(--a)'}">${s.credit}</span></div>
 ${traceHtml}
-<div class="dt-bottom"><button class="fav" onclick="toggleFav(${it.id})" id="fav-btn">${favOn?'<span style="color:var(--red)">♥</span>':'♡'}</button><button class="chat-btn" onclick="openChat(${it.seller})">沟通</button><button class="bargain-btn" onclick="openModal('bargain')">议价</button><button class="buy-btn" onclick="toast('已提交订单')">立即购买</button></div>`;
+<div class="dt-bottom"><button class="fav" onclick="toggleFav(${it.id})">${favOn?'<span style="color:var(--red)">♥</span>':'♡'}</button>
+${it.mine?'':`<button class="chat-btn" onclick="chatAbout(${it.id})">沟通</button><button class="bargain-btn" onclick="openModal('bargain')">议价</button>`}${buyBtn}</div>`;
 }
 function switchImg(i){imgIdx=i;renderDetail()}
+
+// ============ 收藏（持久化 + 降价标记） ============
 function toggleFav(id){
-if(favItems.has(id)){favItems.delete(id);toast('已取消收藏')}
-else{favItems.add(id);toast('已收藏')}
-renderDetail();
+const it=byId(id);if(!it)return;
+if(S.favs[id]){delete S.favs[id];toast('已取消收藏')}
+else{S.favs[id]={price:it.price,ts:Date.now(),notified:it.price};toast('已收藏，降价时将提醒你')}
+save();renderDetail();
+}
+function renderFavs(){
+const ids=Object.keys(S.favs);
+document.getElementById('fav-list').innerHTML=ids.length?ids.map(k=>{
+const it=byId(Number(k));if(!it)return'';
+const f=S.favs[k];
+const extra=it.price<f.price?`收藏时 ¥${f.price} → 现价 ¥${it.price}，已降 ¥${f.price-it.price} 📉`:`收藏于 ${ago(f.ts)}`;
+return itemCard(it,extra);
+}).join(''):'<div class="empty"><div class="e-ic">🤍</div>还没有收藏的物品<br>收藏后商品降价会第一时间提醒你</div>';
 }
 
-// ========== SEARCH ==========
-function doSearch(){
-const q=document.getElementById('search-input').value.toLowerCase();
-const activeFilter=document.querySelector('#filter-tags button.on');
-const filterText=activeFilter?activeFilter.textContent:'全部';
-let results=items.filter(it=>it.title.toLowerCase().includes(q)||it.cat.includes(q));
-if(filterText==='10-50元')results=results.filter(it=>it.price>=10&&it.price<=50);
-else if(filterText==='50-100元')results=results.filter(it=>it.price>=50&&it.price<=100);
-else if(filterText!=='全部')results=results.filter(it=>it.cat===filterText);
-document.getElementById('search-results').innerHTML=results.length?results.map(it=>`<div class="pc" onclick="openDetail(${it.id})"><div class="pc-img" style="background:linear-gradient(135deg,${it.color},${it.color}cc)">${it.icon}</div><div class="pc-info"><h4>${it.title}</h4><div class="pc-price">¥${it.price}</div><div class="pc-tags"><span class="tag">${it.cond}</span><span class="tag a">${it.cat}</span></div><div class="pc-loc">${it.campus}</div></div></div>`).join(''):'<div style="text-align:center;padding:40px;color:var(--t3)">暂无搜索结果</div>';
+// ============ 降价推送 ============
+function showPush(title,html,icon,color){
+const p=document.getElementById('push');
+p.innerHTML=`<div class="push-ic" style="background:${color||'var(--p)'}">${icon||'🔔'}</div><div class="push-c"><h5>${title}</h5><p>${html}</p></div><span style="font-size:11px;color:var(--t3)">现在</span>`;
+p.classList.add('show');
+clearTimeout(p._tm);p._tm=setTimeout(()=>p.classList.remove('show'),5000);
 }
-function setFilter(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');doSearch()}
-function setSort(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');doSearch()}
+function onPushClick(){document.getElementById('push').classList.remove('show');go('favs')}
+function checkPriceDrops(){
+let dropped=null;
+Object.keys(S.favs).forEach(k=>{
+const it=byId(Number(k));const f=S.favs[k];
+if(it&&it.price<f.price&&f.notified!==it.price){
+f.notified=it.price;dropped=dropped||{it,old:f.price};
+S.notices.unshift({text:`你收藏的「${it.title}」降价了：¥${f.price} → ¥${it.price}，快去看看`,ts:Date.now(),unread:1});
+}
+});
+if(dropped){
+save();updateBadge();
+showPush('收藏降价提醒',`「${esc(dropped.it.title)}」¥${dropped.old} → <em>¥${dropped.it.price}</em>，点击查看`,'📉','var(--red)');
+['home-list','search-results','fav-list'].forEach(()=>{});
+renderHome();if(currentPage==='favs')renderFavs();if(currentPage==='detail')renderDetail();if(currentPage==='msg')renderMsgList();
+}
+}
 
-// ========== WANTED ==========
+// ============ 求购 ============
 function renderWanted(){
-document.getElementById('wanted-list').innerHTML=wantedData.map(w=>`<div class="wl-item"><h4>${w.title}</h4><p>${w.desc}</p><div class="wl-ft"><span class="wl-price">期望 ¥${w.price}</span><span style="font-size:11px;color:var(--t3)">${relTime(w.time)}</span><button class="wl-btn" onclick="toast('已为你匹配${Math.floor(Math.random()*5+2)}件在售物品')">匹配</button></div></div>`).join('');
+document.getElementById('wanted-list').innerHTML=S.wanted.map(w=>`<div class="wl-item"><h4>${esc(w.title)}</h4><p>${esc(w.desc)}</p><div class="wl-ft"><span class="wl-price">期望 ¥${w.price}</span><span style="font-size:11px;color:var(--t3)">${relTime(w.time)}</span><button class="wl-btn" onclick="matchWanted('${esc(w.cat)}')">匹配</button></div></div>`).join('');
 }
-function showWantedForm(){openModal('wanted')}
+function matchWanted(cat){
+const n=S.items.filter(it=>it.cat===cat&&it.stock>0).length;
+toast(n?`AI已为你匹配到 ${n} 件「${cat}」在售物品`:'暂无在售匹配，已为你订阅上新提醒');
+if(n){enterSearch(cat)}
+}
 function submitWanted(){
 const t=document.getElementById('wf-title').value.trim();
 if(!t){toast('请输入标题');return}
-wantedData.unshift({id:Date.now(),title:t,desc:document.getElementById('wf-desc').value,price:parseInt(document.getElementById('wf-price').value)||0,cat:document.getElementById('wf-cat').value,time:0});
-closeModal('wanted');renderWanted();toast('求购发布成功');
-document.getElementById('wf-title').value='';document.getElementById('wf-desc').value='';document.getElementById('wf-price').value='';
+S.wanted.unshift({id:Date.now(),title:t,desc:document.getElementById('wf-desc').value,price:parseInt(document.getElementById('wf-price').value)||0,cat:document.getElementById('wf-cat').value,time:0.01});
+save();closeModal('wanted');renderWanted();toast('求购发布成功');
+['wf-title','wf-desc','wf-price'].forEach(i=>document.getElementById(i).value='');
 }
 
-// ========== PUBLISH ==========
-function onCatChange(){
-const cat=document.getElementById('pub-cat').value;
-if(cat){
-document.getElementById('pub-desc').value='';
-document.getElementById('pub-desc').placeholder='已选择分类：'+cat+'，可点击下方按钮使用AI生成描述';
-toast('已选择分类，可使用AI生成描述');
-}
-}
+// ============ 发布（含库存；发布后刷新列表） ============
+let imgCount=0;
 function addImage(){
 if(imgCount>=6){toast('最多上传6张图片');return}
 imgCount++;
 const colors=['#42A5F5','#AB47BC','#FF8C42','#66BB6A','#EF5350','#26C6DA'];
 const area=document.getElementById('upload-area');
-const addBtn=area.querySelector('.up-add');
 const div=document.createElement('div');
-div.className='up-item';
-div.style.background=colors[(imgCount-1)%6];
-div.textContent=imgCount;
-area.insertBefore(div,addBtn);
+div.className='up-item';div.style.background=colors[(imgCount-1)%6];div.textContent=imgCount;
+area.insertBefore(div,area.querySelector('.up-add'));
 }
 function aiGenDesc(){
 const btn=document.getElementById('ai-desc-btn');
 btn.innerHTML='<span class="ld"></span> AI生成中...';
 setTimeout(()=>{
 const cat=document.getElementById('pub-cat').value;
-const title=document.getElementById('pub-title').value;
 const descs={
 '书籍教材':'本书为正版教材，保存完好，内页整洁无笔记标注（少量重点划线），封面无折痕。适合考研/期末复习使用，知识点覆盖全面。可面交，支持先看后买。',
 '电子产品':'产品功能完好，外观保持良好，电池健康度高。配件齐全包含原装充电器、数据线。已恢复出厂设置，可当面验货测试。支持验机。',
 '生活用品':'物品九成新，功能完好，清洁干净。因毕业/搬家低价转让，性价比高。可当面查看物品状况，售出不退换。',
-'代步工具':'车辆状况良好，刚做过保养。变速顺畅，刹车灵敏，轮胎磨损正常。可试骑，满意再买。附赠锁具。'
-};
+'代步工具':'车辆状况良好，刚做过保养。变速顺畅，刹车灵敏，轮胎磨损正常。可试骑，满意再买。附赠锁具。'};
 document.getElementById('pub-desc').value=descs[cat]||'物品保存完好，功能正常，性价比高。可当面交易，支持验货。有兴趣欢迎私聊咨询详情。';
 btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20 12a8 8 0 1 1-8-8"/></svg>AI生成描述';
 toast('AI描述已生成');
-},1000);
+},900);
 }
 function aiPrice(){
 const price=parseFloat(document.getElementById('pub-price').value);
@@ -742,179 +912,390 @@ const orig=parseFloat(document.getElementById('pub-orig').value);
 const area=document.getElementById('ai-price-area');
 if(!price||!orig){area.style.display='none';return}
 area.style.display='block';
-const low=Math.round(price*0.85);
-const high=Math.round(price*1.15);
+const low=Math.round(price*0.85),high=Math.round(price*1.15);
 const pos=Math.max(5,Math.min(90,((price-low)/(high-low))*100));
-const season=new Date().getMonth()>=5&&new Date().getMonth()<=7?'当前为毕业季，教材类物品建议降价5-10%，电子产品供应充足':'开学季临近，电子产品需求上升，可适当提高售价';
 const points=[30,45,38,50,42,55,48,60,52,58,45,50,55,48,62,55,50,58,52,60,48,55,52,58,45,50,55,48,52,50];
 const pts=points.map((p,i)=>`${i*8},${60-p}`).join(' ');
-area.innerHTML=`<div class="ai-p"><h4>🤖 AI智能估价</h4><div class="ai-bar"><div class="fill" style="left:0;width:100%"></div><div class="dot" style="left:calc(${pos}% - 7px)"></div></div><div style="font-size:13px;font-weight:600;color:var(--pd);margin:6px 0">AI建议售价：¥${low} - ¥${high}</div><div style="font-size:12px;color:var(--t2);margin-bottom:8px">市场价格趋势（近30天）</div><svg viewBox="0 0 240 65" width="100%" height="65"><polyline points="${pts}" fill="none" stroke="var(--p)" stroke-width="1.5"/><polyline points="${pts} 232,60 0,60" fill="url(#pg)" stroke="none"/><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(45,184,75,0.15)"/><stop offset="100%" stop-color="rgba(45,184,75,0)"/></linearGradient></defs></svg><div class="ai-tip">📉 季节调价建议：${season}</div></div>`;
+area.innerHTML=`<div class="ai-p"><h4>🤖 AI智能估价</h4><div class="ai-bar"><div class="fill" style="left:0;width:100%"></div><div class="dot" style="left:calc(${pos}% - 7px)"></div></div><div style="font-size:13px;font-weight:600;color:var(--pd);margin:6px 0">AI建议售价：¥${low} - ¥${high}</div><div style="font-size:12px;color:var(--t2);margin-bottom:8px">市场价格趋势（近30天）</div><svg viewBox="0 0 240 65" width="100%" height="65"><polyline points="${pts}" fill="none" stroke="var(--p)" stroke-width="1.5"/><polyline points="${pts} 232,60 0,60" fill="url(#pgg)" stroke="none"/><defs><linearGradient id="pgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(45,184,75,0.15)"/><stop offset="100%" stop-color="rgba(45,184,75,0)"/></linearGradient></defs></svg><div class="ai-tip">📉 季节调价建议：当前为毕业季，教材类物品建议降价5-10%，电子产品供应充足</div></div>`;
 }
 function doPublish(){
 const title=document.getElementById('pub-title').value.trim();
 if(!title){toast('请输入标题');return}
+const price=parseFloat(document.getElementById('pub-price').value);
+if(!price||price<=0){toast('请输入有效售价');return}
+const stock=Math.max(1,parseInt(document.getElementById('pub-stock').value)||1);
 const cat=document.getElementById('pub-cat').value||'生活用品';
 const cond=document.querySelector('input[name="cond"]:checked');
-const condVal=cond?cond.value:'几乎全新';
-const price=parseFloat(document.getElementById('pub-price').value)||0;
-const orig=parseFloat(document.getElementById('pub-orig').value)||0;
-const campus=document.getElementById('pub-campus').value;
-const desc=document.getElementById('pub-desc').value||'暂无描述';
 const icons={'书籍教材':'📖','电子产品':'📱','生活用品':'🏠','代步工具':'🚲'};
 const colors={'书籍教材':'#42A5F5','电子产品':'#AB47BC','生活用品':'#FF8C42','代步工具':'#66BB6A'};
-const newItem={id:Date.now(),title:title,price:price,orig:orig,cond:condVal,cat:cat,campus:campus,seller:0,color:colors[cat]||'#78909C',icon:icons[cat]||'📦',desc:desc,pubTime:0};
-items.unshift(newItem);
-toast('发布成功！');
-setTimeout(()=>{go('home');renderHome();document.getElementById('pub-title').value='';document.getElementById('pub-desc').value='';document.getElementById('pub-desc').placeholder='请输入物品描述';document.getElementById('pub-orig').value='';document.getElementById('pub-price').value='';document.getElementById('ai-price-area').style.display='none';imgCount=0;document.getElementById('upload-area').innerHTML='<div class="up-add" onclick="addImage()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>添加</span></div>'},500);
+S.items.unshift({id:Date.now(),title,price,orig:parseFloat(document.getElementById('pub-orig').value)||price,cond:cond?cond.value:'几乎全新',cat,campus:document.getElementById('pub-campus').value,seller:0,mine:true,color:colors[cat]||'#78909C',icon:icons[cat]||'📦',desc:document.getElementById('pub-desc').value||'暂无描述',pubTime:0.01,stock});
+S.points+=2;save();
+toast('发布成功！绿色积分 +2');
+['pub-title','pub-desc','pub-orig','pub-price'].forEach(i=>document.getElementById(i).value='');
+document.getElementById('pub-stock').value='1';
+document.getElementById('ai-price-area').style.display='none';
+imgCount=0;
+document.getElementById('upload-area').innerHTML='<div class="up-add" onclick="addImage()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>添加</span></div>';
+renderHome();
+setTimeout(()=>switchTab('home'),400);
+}
+function renderMyPub(){
+const my=S.items.filter(it=>it.mine);
+document.getElementById('my-pub-list').innerHTML=my.length?my.map(it=>{
+const sold=it.stock<=0;
+return `<div class="pc" onclick="openDetail(${it.id})"><div class="pc-img" style="background:linear-gradient(135deg,${it.color},${it.color}cc)">${it.icon}${sold?'<div class="sold-mask"><span>已售罄</span></div>':''}</div><div class="pc-info"><h4>${esc(it.title)}</h4><div class="pc-price">¥${it.price}</div><div class="pc-tags"><span class="tag">${it.cond}</span><span class="tag ${sold?'gray':''}" style="${sold?'':'background:rgba(46,213,115,.12);color:var(--ok)'}">${sold?'已售罄':'在售中 · 库存'+it.stock}</span></div><div class="pc-loc">${it.campus} · ${relTime(it.pubTime)}</div></div></div>`;
+}).join(''):'<div class="empty"><div class="e-ic">📦</div>暂无发布记录<br>点击右上角 ＋ 发布你的第一件闲置</div>';
 }
 
-// ========== ORDERS ==========
+// ============ 订单 + 物流 + 库存扣减 ============
+let currentOrderFilter='all',currentLogiOrder=null;
+function buyNow(id){
+const it=byId(id);if(!it)return;
+if(it.mine){toast('不能购买自己发布的物品');return}
+if(it.stock<=0){toast('该物品已售罄');return}
+const s=sellerOf(it);
+S.orders.unshift({id:10000+Math.floor(Math.random()*89999),itemId:it.id,title:it.title,price:it.price,status:'pay',color:it.color,icon:it.icon,seller:s.name,cond:it.cond,ts:Date.now(),logi:[{text:'订单已创建，等待买家支付',ts:Date.now()}]});
+save();
+toast('订单已创建，请在30分钟内完成支付');
+currentOrderFilter='pay';
+go('orders');
+document.querySelectorAll('#order-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.f==='pay'));
+}
 function renderOrders(){
 const f=currentOrderFilter;
-const list=f==='all'?orders:orders.filter(o=>o.status===f);
-const statusMap={pay:'待支付',ship:'待收货',done:'已完成'};
-const statusColor={pay:'var(--warn)',ship:'var(--a)',done:'var(--ok)'};
+const list=f==='all'?S.orders:S.orders.filter(o=>o.status===f);
+const map={pay:'待支付',paid:'待发货',ship:'待收货',done:'已完成'};
+const col={pay:'var(--warn)',paid:'var(--blue)',ship:'var(--a)',done:'var(--ok)'};
 document.getElementById('order-list').innerHTML=list.length?list.map(o=>{
 let btns='';
-if(o.status==='pay')btns=`<button class="btn1" onclick="cancelOrder(${o.id})">取消</button><button class="btn2" onclick="payOrder(${o.id})">去支付</button>`;
-else if(o.status==='ship')btns=`<button class="btn2" onclick="confirmOrder(${o.id})">确认收货</button>`;
-else btns=`<button class="btn2" onclick="toast('已加入购物车')">再次购买</button>`;
-return`<div class="oc"><div class="oc-hd"><span>订单号：${String(o.id).padStart(8,'0')}</span><span class="st-tag" style="color:${statusColor[o.status]}">${statusMap[o.status]}</span></div><div class="oc-bd"><div class="oc-img" style="background:${o.img}">${o.icon}</div><div class="oc-info"><h4>${o.item}</h4><div class="oc-price">¥${o.price}</div><div style="font-size:11px;color:var(--t3);margin-top:2px">卖家：${o.seller||'未知'} · ${o.cond||''}</div></div></div><div class="oc-ft">${btns}</div></div>`}).join(''):'<div style="text-align:center;padding:40px;color:var(--t3)">暂无订单</div>';
+if(o.status==='pay')btns=`<button class="btn1" onclick="cancelOrder(${o.id})">取消订单</button><button class="btn2" onclick="payOrder(${o.id})">去支付</button>`;
+else if(o.status==='paid')btns=`<button class="btn1" onclick="openLogistics(${o.id})">订单详情</button><button class="btn2" onclick="remindShip(${o.id})">提醒发货</button>`;
+else if(o.status==='ship')btns=`<button class="btn1" onclick="openLogistics(${o.id})">查看物流</button><button class="btn2" onclick="confirmOrder(${o.id})">确认收货</button>`;
+else btns=`<button class="btn1" onclick="openLogistics(${o.id})">订单详情</button><button class="btn2" onclick="buyNow(${o.itemId})">再次购买</button>`;
+return `<div class="oc"><div class="oc-hd"><span>订单号：${String(o.id).padStart(8,'0')}</span><span class="st-tag" style="color:${col[o.status]}">${map[o.status]}</span></div><div class="oc-bd" onclick="openLogistics(${o.id})"><div class="oc-img" style="background:${o.color}">${o.icon}</div><div class="oc-info"><h4>${esc(o.title)}</h4><div class="oc-price">¥${o.price}</div><div style="font-size:11px;color:var(--t3);margin-top:2px">卖家：${o.seller} · ${o.cond} · ${fmtTs(o.ts)}</div></div></div><div class="oc-ft">${btns}</div></div>`;
+}).join(''):'<div class="empty"><div class="e-ic">🧾</div>该状态下暂无订单</div>';
 }
-function filterOrders(el,f){document.querySelectorAll('#order-tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');currentOrderFilter=f;renderOrders()}
-function payOrder(id){const o=orders.find(x=>x.id===id);if(o){o.status='ship';renderOrders();toast('支付成功')}}
-function confirmOrder(id){const o=orders.find(x=>x.id===id);if(o){o.status='done';renderOrders();openModal('rating')}}
-function cancelOrder(id){orders=orders.filter(x=>x.id!==id);renderOrders();toast('订单已取消')}
-
-// ========== MY PUBLICATIONS ==========
-function renderMyPub(){
-const myItems=items.filter(it=>it.seller===0);
-document.getElementById('my-pub-list').innerHTML=myItems.length?myItems.map(it=>{
-const status=it.id>100000?'审核中':'在售中';
-const statusColor=it.id>100000?'var(--warn)':'var(--ok)';
-return`<div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)" onclick="goDetail(${it.id})"><div style="width:72px;height:72px;border-radius:var(--r);background:${it.color};display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0">${it.icon}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${it.title}</div><div style="font-size:16px;font-weight:700;color:var(--red);margin-bottom:4px">¥${it.price}</div><div style="display:flex;gap:6px;align-items:center"><span style="padding:2px 6px;border-radius:4px;background:var(--pl);color:var(--pd);font-size:11px">${it.cond}</span><span style="font-size:11px;color:var(--t3)">${it.campus}</span><span style="padding:2px 6px;border-radius:4px;background:${statusColor}15;color:${statusColor};font-size:11px;margin-left:auto">${status}</span></div></div></div>`;
-}).join(''):'<div style="text-align:center;padding:40px;color:var(--t3)">暂无发布记录</div>';
+function filterOrders(el){document.querySelectorAll('#order-tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');currentOrderFilter=el.dataset.f;renderOrders()}
+function payOrder(id){
+const o=S.orders.find(x=>x.id===id);if(!o)return;
+o.status='paid';
+o.logi.push({text:`买家已付款 ¥${o.price}，资金由平台担保托管`,ts:Date.now()},{text:'已通知卖家发货',ts:Date.now()});
+// 库存扣减
+const it=byId(o.itemId);
+if(it&&it.stock>0){it.stock--;if(it.stock===0)toast('支付成功！该商品最后一件已被你拿下 🎉');else toast('支付成功！')}
+else toast('支付成功！');
+save();confetti();renderOrders();renderHome();
+}
+function remindShip(id){toast('已提醒卖家尽快发货')}
+function confirmOrder(id){
+const o=S.orders.find(x=>x.id===id);if(!o)return;
+o.status='done';
+o.logi.push({text:'买家已确认收货，交易完成，资金已解冻给卖家',ts:Date.now()});
+S.points+=5;save();
+renderOrders();confetti();
+toast('交易完成！绿色积分 +5');
+openRating(id);
+}
+function cancelOrder(id){
+if(!confirm('确定取消该订单吗？'))return;
+S.orders=S.orders.filter(x=>x.id!==id);
+save();renderOrders();toast('订单已取消');
+}
+function openLogistics(id){currentLogiOrder=id;go('logistics')}
+function renderLogistics(){
+const o=S.orders.find(x=>x.id===currentLogiOrder);
+const box=document.getElementById('logistics-content');
+if(!o){box.innerHTML='<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>订单详情</h2><button class="rt"></button></div><div class="empty">订单不存在</div>';return}
+const steps=['pay','paid','ship','done'];
+const names=['待支付','待发货','待收货','已完成'];
+const idx=steps.indexOf(o.status);
+const stepsHtml=steps.map((s,i)=>`<div class="lg-step ${i<idx?'done':i===idx?'cur':''}"><div class="c">${i<idx?'✓':i+1}</div><span>${names[i]}</span></div>`).join('');
+const tl=o.logi.slice().reverse().map(l=>`<div class="lg-tl-i"><div class="lg-tl-dot"></div><div class="lg-tl-c"><h5>${esc(l.text)}</h5><p>${fmtTs(l.ts)}</p></div></div>`).join('');
+box.innerHTML=`
+<div class="hd"><button class="bk" onclick="goBack()">←</button><h2>订单 · 物流跟踪</h2><button class="rt"></button></div>
+<div class="lg-steps">${stepsHtml}</div>
+<div class="oc" style="margin-top:0"><div class="oc-bd" onclick="openDetail(${o.itemId})"><div class="oc-img" style="background:${o.color}">${o.icon}</div><div class="oc-info"><h4>${esc(o.title)}</h4><div class="oc-price">¥${o.price}</div><div style="font-size:11px;color:var(--t3);margin-top:2px">卖家：${o.seller} · 订单号 ${String(o.id).padStart(8,'0')}</div></div></div></div>
+<div style="padding:12px 16px 4px;font-size:13px;font-weight:600">物流 / 状态记录</div>
+<div class="lg-tl">${tl}</div>`;
 }
 
-// ========== MESSAGES ==========
+// ============ 消息 + 聊天（持久化；议价记录入聊天） ============
+let currentChat=null;
+function unreadCount(){return Object.values(S.chats).reduce((a,c)=>a+(c.unread||0),0)+S.notices.reduce((a,n)=>a+(n.unread||0),0)}
+function updateBadge(){
+const n=unreadCount();
+const b=document.getElementById('msg-badge');
+b.style.display=n?'flex':'none';b.textContent=n>99?'99+':n;
+}
 function renderMsgList(){
-const msgs=[{name:'学长小王',last:'好的，明天下午面交',time:'刚刚',color:'#42A5F5'},{name:'毕业学姐李',last:'iPad还在吗？',time:'10分钟前',color:'#AB47BC'},{name:'研一阿杰',last:'耳机可以小刀吗',time:'1小时前',color:'#66BB6A'},{name:'系统通知',last:'你的物品"台灯"有新的求购匹配',time:'昨天',color:'#999'}];
-document.getElementById('msg-list').innerHTML=msgs.map((m,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer" onclick="openChatByName('${m.name}')"><div style="width:44px;height:44px;border-radius:50%;background:${m.color};display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;flex-shrink:0;position:relative">${m.name[0]}${i<2?'<span style="position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)"></span>':''}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">${m.name}</div><div style="font-size:12px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.last}</div></div><span style="font-size:11px;color:var(--t3);flex-shrink:0">${m.time}</span></div>`).join('');
+const convs=Object.values(S.chats).sort((a,b)=>b.last-a.last);
+const nUnread=S.notices.reduce((a,n)=>a+(n.unread||0),0);
+const noticeRow=S.notices.length?`<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer" onclick="openNotices()"><div style="width:44px;height:44px;border-radius:50%;background:#999;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0;position:relative">🔔${nUnread?'<span style="position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)"></span>':''}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">系统通知</div><div style="font-size:12px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(S.notices[0].text)}</div></div><span style="font-size:11px;color:var(--t3);flex-shrink:0">${ago(S.notices[0].ts)}</span></div>`:'';
+const rows=convs.map(c=>{
+const lastMsg=c.msgs[c.msgs.length-1];
+return `<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer" onclick="openChatWith('${esc(c.name)}')"><div style="width:44px;height:44px;border-radius:50%;background:${c.color};display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;flex-shrink:0;position:relative">${c.name[0]}${c.unread?'<span style="position:absolute;top:0;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)">'+c.unread+'</span>':''}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">${esc(c.name)}</div><div style="font-size:12px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${lastMsg?(lastMsg.bargain?'[议价] ':'')+esc(lastMsg.text):''}</div></div><span style="font-size:11px;color:var(--t3);flex-shrink:0">${ago(c.last)}</span></div>`;
+}).join('');
+document.getElementById('msg-list').innerHTML=(noticeRow+rows)||'<div class="empty"><div class="e-ic">💬</div>暂无消息</div>';
+updateBadge();
 }
-function openChat(sellerIdx){
-document.getElementById('chat-name').textContent=sellers[sellerIdx].name;
+function ensureChat(name,color,itemId){
+if(!S.chats[name])S.chats[name]={name,color:color||'#42A5F5',itemId:itemId||null,unread:0,last:Date.now(),msgs:[]};
+if(itemId)S.chats[name].itemId=itemId;
+return S.chats[name];
+}
+function chatAbout(itemId){
+const it=byId(itemId);if(!it)return;
+const s=sellerOf(it);
+ensureChat(s.name,s.color,itemId);
+openChatWith(s.name);
+}
+function openChatWith(name){
+currentChat=name;
+const c=S.chats[name];
+if(c){c.unread=0;save()}
 go('chat');
+updateBadge();
 }
-function openChatByName(name){
-document.getElementById('chat-name').textContent=name;
-go('chat');
+function openNotices(){
+currentChat='__notice__';
+S.notices.forEach(n=>n.unread=0);save();
+go('chat');updateBadge();
 }
-
-// ========== CHAT ==========
 function renderChat(){
-const it=items[currentDetail];
-const sellerName=it?sellers[it.seller].name:'卖家';
-const chatLow=it?Math.round(it.price*0.8):'';
-const chatHigh=it?Math.round(it.price*0.95):'';
-const msgs=[
-{me:false,text:'你好，这个还在吗？'},
-{me:true,text:'在的，可以面交'},
-{me:false,text:'可以便宜点吗？'},
-{me:true,text:'价格已经很实惠了，可以小刀'}
-];
-document.getElementById('chat-msgs').innerHTML=msgs.map(m=>`<div class="msg${m.me?' me':''}"><div class="msg-av" style="background:${m.me?'var(--p)':'#42A5F5'}">${m.me?'我':sellerName[0]}</div><div class="msg-bubble">${m.text}</div></div>`).join('');
+const box=document.getElementById('chat-msgs');
 const aiCard=document.getElementById('chat-ai-card');
+const input=document.getElementById('chat-input-bar');
+if(currentChat==='__notice__'){
+document.getElementById('chat-name').textContent='系统通知';
+box.innerHTML=S.notices.slice().reverse().map(n=>`<div class="msg"><div class="msg-av" style="background:#999">🔔</div><div class="msg-bubble">${esc(n.text)}<div style="font-size:10px;color:var(--t3);margin-top:4px">${fmtTs(n.ts)}</div></div></div>`).join('');
+aiCard.style.display='none';input.style.display='none';
+return;
+}
+input.style.display='flex';
+const c=S.chats[currentChat];
+if(!c){box.innerHTML='<div class="empty">会话不存在</div>';aiCard.style.display='none';return}
+document.getElementById('chat-name').textContent=c.name;
+box.innerHTML=c.msgs.map(m=>`<div class="msg${m.me?' me':''}"><div class="msg-av" style="background:${m.me?'var(--p)':c.color}">${m.me?'我':c.name[0]}</div><div class="msg-bubble">${m.bargain?'<span class="bg-tag">💰 议价消息</span>':''}${esc(m.text)}</div></div>`).join('');
+const it=c.itemId?byId(c.itemId):null;
 if(it){
-aiCard.innerHTML='<strong>AI议价助手：</strong>根据「'+it.title+'」近30天成交数据分析，建议还价 <strong>¥'+chatLow+'-¥'+chatHigh+'</strong>，当前卖家定价略高于市场均价，有议价空间。';
+aiCard.innerHTML=`<strong>AI议价助手：</strong>根据「${esc(it.title)}」近30天成交数据分析，建议还价 <strong>¥${Math.round(it.price*0.8)}-¥${Math.round(it.price*0.95)}</strong>，当前定价${it.price>aiRefOf(it)?'略高于':'接近'}市场均价。`;
 aiCard.style.display='block';
-}else{aiCard.style.display='none';}
-const el=document.getElementById('chat-msgs');el.scrollTop=el.scrollHeight;
+}else aiCard.style.display='none';
+const pg=document.getElementById('pg-chat');
+requestAnimationFrame(()=>pg.scrollTop=pg.scrollHeight);
+}
+function pushChatMsg(name,msg){
+const c=S.chats[name];if(!c)return;
+c.msgs.push(msg);c.last=msg.ts=Date.now();
+save();
+if(currentPage==='chat'&&currentChat===name)renderChat();
+if(currentPage==='msg')renderMsgList();
 }
 function sendMsg(){
+if(currentChat==='__notice__'){toast('系统通知不支持回复');return}
 const input=document.getElementById('chat-input');
 const text=input.value.trim();if(!text)return;
 input.value='';
-const el=document.getElementById('chat-msgs');
-el.innerHTML+=`<div class="msg me"><div class="msg-av" style="background:var(--p)">我</div><div class="msg-bubble">${text}</div></div>`;
-el.scrollTop=el.scrollHeight;
-const isPriceRelated=/价格|多少钱|便宜|贵|优惠|折扣|砍价|小刀|议价/.test(text);
+const c=S.chats[currentChat];if(!c)return;
+pushChatMsg(currentChat,{me:true,text});
+const isPrice=/价格|多少钱|便宜|贵|优惠|折扣|砍价|小刀|议价/.test(text);
 setTimeout(()=>{
 let reply='好的，收到~';
-if(isPriceRelated){
-const it=items[currentDetail];
+if(isPrice){
+const it=c.itemId?byId(c.itemId):null;
 if(it){
-const newLow=Math.round(it.price*0.75);
-const newHigh=Math.round(it.price*0.9);
 const aiCard=document.getElementById('chat-ai-card');
-aiCard.innerHTML='<strong>AI议价助手：</strong>检测到您正在议价，根据「'+it.title+'」最新成交数据，建议还价 <strong>¥'+newLow+'-¥'+newHigh+'</strong>，卖家近期活跃度高，回复积极，建议礼貌议价成功率更高。';
-aiCard.style.display='block';
+aiCard.innerHTML=`<strong>AI议价助手：</strong>检测到议价意向，根据「${esc(it.title)}」最新成交数据，建议还价 <strong>¥${Math.round(it.price*0.75)}-¥${Math.round(it.price*0.9)}</strong>，卖家近期回复积极，礼貌议价成功率更高。`;
 reply='价格方面可以商量，你觉得多少合适？';
+}else reply='价格可以聊聊，你的预期是多少？';
 }
-}
-const sellerName=document.getElementById('chat-name').textContent;
-el.innerHTML+=`<div class="msg"><div class="msg-av" style="background:#42A5F5">${sellerName[0]}</div><div class="msg-bubble">${reply}</div></div>`;
-el.scrollTop=el.scrollHeight;
+const wasViewing=currentPage==='chat'&&currentChat===c.name;
+pushChatMsg(c.name,{me:false,text:reply});
+if(!wasViewing){c.unread=(c.unread||0)+1;save();updateBadge()}
 },800);
 }
 
-// ========== RATING ==========
-let currentRate=5;
-function initRating(){
-let stars='';for(let i=1;i<=5;i++)stars+=`<span class="${i<=5?'on':''}" onclick="setRate(${i})">★</span>`;
-document.getElementById('rate-stars').innerHTML=stars;
-const tags=['物品完好','发货快','描述真实','态度友好','包装好','性价比高'];
-document.getElementById('rate-tags').innerHTML=tags.map(t=>`<span onclick="this.classList.toggle('on')">${t}</span>`).join('');
-}
-function setRate(n){
-currentRate=n;
-document.querySelectorAll('#rate-stars span').forEach((s,i)=>s.classList.toggle('on',i<n));
-}
-function submitRate(){closeModal('rating');toast('评价成功，感谢您的反馈！')}
-
-// ========== GREEN POINTS ==========
-function toggleGreen(){document.getElementById('green-detail').classList.toggle('show')}
-
-// ========== MODALS ==========
+// ============ 议价（写入聊天记录并持久化） ============
 function openModal(name){
 document.getElementById('modal-'+name).classList.add('on');
-if(name==='rating')initRating();
 if(name==='bargain'){
-const it=items[currentDetail];
+const it=byId(currentDetail);
+const sug=document.getElementById('bargain-ai-sug');
 if(it){
-const low=Math.round(it.price*0.8);
-const high=Math.round(it.price*0.95);
-const start=Math.round((low+high)/2);
-document.querySelector('#modal-bargain .ai-sug').innerHTML='AI议价助手建议：根据该物品（'+it.title+'）近30天成交数据分析，合理还价区间为 <strong>¥'+low+'-¥'+high+'</strong>，建议从 ¥'+start+' 开始议价。';
+const low=Math.round(it.price*0.8),high=Math.round(it.price*0.95),start=Math.round((low+high)/2);
+sug.innerHTML=`AI议价助手：根据「${esc(it.title)}」近30天成交数据分析，合理还价区间为 <strong>¥${low}-¥${high}</strong>，建议从 ¥${start} 开始议价。`;
 document.getElementById('bargain-input').placeholder='建议 ¥'+start+' 起步';
-}
+}else sug.textContent='AI议价助手将根据物品价格智能分析，给出合理还价建议。';
 }
 }
 function closeModal(name){document.getElementById('modal-'+name).classList.remove('on')}
 function sendBargain(){
-const v=document.getElementById('bargain-input').value;
-if(!v){toast('请输入出价');return}
-closeModal('bargain');toast('议价请求已发送：¥'+v);
+const v=parseFloat(document.getElementById('bargain-input').value);
+if(!v||v<=0){toast('请输入有效出价');return}
+const it=byId(currentDetail);
+if(!it){toast('物品信息异常');closeModal('bargain');return}
+const s=sellerOf(it);
+ensureChat(s.name,s.color,it.id);
+closeModal('bargain');
 document.getElementById('bargain-input').value='';
-// Add bargain message to chat
-const it=items[currentDetail];
-const sellerName=document.getElementById('chat-name').textContent;
-const chatMsgs=document.getElementById('chat-msgs');
-if(chatMsgs){
-chatMsgs.innerHTML+=`<div class="msg me"><div class="msg-av" style="background:var(--p)">我</div><div class="msg-bubble">我出价 ¥${v}，可以成交吗？</div></div>`;
-chatMsgs.scrollTop=chatMsgs.scrollHeight;
+pushChatMsg(s.name,{me:true,bargain:true,text:`我对「${it.title}」出价 ¥${v}，可以成交吗？`});
 setTimeout(()=>{
-chatMsgs.innerHTML+=`<div class="msg"><div class="msg-av" style="background:#42A5F5">${sellerName[0]}</div><div class="msg-bubble">收到你的出价 ¥${v}，我考虑一下，稍后回复你~</div></div>`;
-chatMsgs.scrollTop=chatMsgs.scrollHeight;
-},600);
+const c=S.chats[s.name];
+const accept=v>=it.price*0.85;
+const reply=accept?`¥${v} 可以的，成拍！你直接下单吧，我给你改价～`:`¥${v} 有点低啦，最低 ¥${Math.round(it.price*0.9)}，诚心要可以再聊`;
+const wasViewing=currentPage==='chat'&&currentChat===s.name;
+pushChatMsg(s.name,{me:false,bargain:true,text:reply});
+if(!wasViewing){c.unread=(c.unread||0)+1;save();updateBadge()}
+},900);
+toast('议价请求已发送，可在「消息」中查看回复');
+}
+
+// ============ 评价 ============
+let ratingOrderId=null,currentRate=5;
+function openRating(orderId){
+ratingOrderId=orderId;
+const o=S.orders.find(x=>x.id===orderId);
+document.getElementById('rate-item').textContent=o?`「${o.title}」 · 卖家：${o.seller}`:'';
+openModal('rating');initRating();
+}
+function initRating(){
+currentRate=5;
+let stars='';for(let i=1;i<=5;i++)stars+=`<span class="on" onclick="setRate(${i})">★</span>`;
+document.getElementById('rate-stars').innerHTML=stars;
+const tags=['物品完好','发货快','描述真实','态度友好','包装好','性价比高'];
+document.getElementById('rate-tags').innerHTML=tags.map(t=>`<span onclick="this.classList.toggle('on')">${t}</span>`).join('');
+document.getElementById('rate-text').value='';
+}
+function setRate(n){currentRate=n;document.querySelectorAll('#rate-stars span').forEach((s,i)=>s.classList.toggle('on',i<n))}
+function submitRate(){
+const o=S.orders.find(x=>x.id===ratingOrderId);
+const tags=[...document.querySelectorAll('#rate-tags span.on')].map(s=>s.textContent);
+const sellerName=o?o.seller:'卖家';
+const sColor=(sellers.find(s=>s.name===sellerName)||{color:'#42A5F5'}).color;
+S.reviews.unshift({id:Date.now(),dir:'out',to:sellerName,color:sColor,item:o?o.title:'',stars:currentRate,tags,text:document.getElementById('rate-text').value.trim()||'交易顺利',ts:Date.now()});
+// 模拟卖家互评
+S.reviews.unshift({id:Date.now()+1,dir:'in',from:sellerName,color:sColor,item:o?o.title:'',stars:5,tags:['沟通愉快'],text:'爽快的买家，付款迅速，期待下次交易！',ts:Date.now()});
+save();closeModal('rating');
+toast('评价成功！绿色积分 +2');
+S.points+=2;save();
+if(currentPage==='reviews')renderReviews();
+}
+let reviewFilter='in';
+function filterReviews(el){document.querySelectorAll('#review-tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');reviewFilter=el.dataset.f;renderReviews()}
+function renderReviews(){
+const list=S.reviews.filter(r=>r.dir===reviewFilter);
+document.getElementById('review-list').innerHTML=list.length?list.map(r=>{
+const who=r.dir==='in'?r.from:('我 → '+r.to);
+const stars='★'.repeat(r.stars)+'☆'.repeat(5-r.stars);
+return `<div class="rv-card"><div class="rv-hd"><div class="rv-av" style="background:${r.color}">${(r.dir==='in'?r.from:'我')[0]}</div><div style="flex:1"><div style="font-size:13px;font-weight:500">${esc(who)}</div><div class="rv-stars">${stars}</div></div><span style="font-size:11px;color:var(--t3)">${ago(r.ts)}</span></div><div class="rv-body">${esc(r.text)}</div>${r.tags&&r.tags.length?`<div class="rv-tags">${r.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="rv-meta">交易物品：${esc(r.item)}</div></div>`;
+}).join(''):'<div class="empty"><div class="e-ic">⭐</div>暂无评价记录</div>';
+}
+
+// ============ 浏览记录 ============
+function renderHistory(){
+document.getElementById('history-list').innerHTML=S.history.length?S.history.map(h=>{
+const it=byId(h.id);if(!it)return'';
+return itemCard(it,'浏览于 '+ago(h.ts));
+}).join(''):'<div class="empty"><div class="e-ic">👀</div>暂无浏览记录</div>';
+}
+function clearHistory(){
+if(!S.history.length){toast('浏览记录已是空的');return}
+if(confirm('确定清空全部浏览记录吗？')){S.history=[];save();renderHistory();toast('已清空')}
+}
+
+// ============ 我的 ============
+function renderMe(){
+const myPub=S.items.filter(i=>i.mine).length;
+const done=S.orders.filter(o=>o.status==='done').length;
+document.getElementById('me-stats').innerHTML=`
+<div class="stat-i" onclick="go('my-pub')"><div class="n">${myPub}</div><div class="l">发布数</div></div>
+<div class="stat-i" onclick="go('orders')"><div class="n">${done}</div><div class="l">成交数</div></div>
+<div class="stat-i"><div class="n">96</div><div class="l">信誉分</div></div>
+<div class="stat-i" onclick="toggleGreen()" style="position:relative"><div class="n" style="color:var(--p)">${S.points}</div><div class="l">绿色积分</div><span style="position:absolute;top:4px;right:4px;font-size:10px;color:var(--t3)">▼</span></div>`;
+document.getElementById('fav-cnt').textContent=Object.keys(S.favs).length||'';
+document.getElementById('his-cnt').textContent=S.history.length||'';
+}
+function toggleGreen(){document.getElementById('green-detail').classList.toggle('show')}
+
+// ============ 答辩演示控制台 ============
+function demoPriceDrop(){
+document.getElementById('demo-menu').classList.remove('on');
+const ids=Object.keys(S.favs);
+let id;
+if(ids.length)id=Number(ids[0]);
+else{
+// 没有收藏时自动帮用户收藏一件用于演示
+const it=S.items.find(i=>!i.mine&&i.stock>0);
+if(!it){toast('没有可演示的在售商品');return}
+S.favs[it.id]={price:it.price,ts:Date.now(),notified:it.price};
+id=it.id;toast(`已自动收藏「${it.title}」用于演示`);
+}
+const it=byId(id);if(!it)return;
+const old=it.price;
+it.price=Math.max(1,Math.round(it.price*0.85));
+if(it.price===old)it.price=old-1;
+save();
+setTimeout(checkPriceDrops,400);
+}
+function demoShip(){
+document.getElementById('demo-menu').classList.remove('on');
+const o=S.orders.find(x=>x.status==='paid');
+if(!o){toast('没有「待发货」状态的订单（先支付一笔订单）');return}
+o.status='ship';
+o.logi.push({text:'卖家已发货 · 圆通速递 YT'+Math.floor(Math.random()*9e9),ts:Date.now()},{text:'包裹运输中：上海转运中心已发出',ts:Date.now()});
+S.notices.unshift({text:`你的订单「${o.title}」已发货，请留意校园驿站取件通知`,ts:Date.now(),unread:1});
+save();
+showPush('发货通知',`「${esc(o.title)}」卖家已发货，点击查看物流`,'📦','var(--blue)');
+updateBadge();
+if(currentPage==='orders')renderOrders();
+if(currentPage==='logistics')renderLogistics();
+if(currentPage==='msg')renderMsgList();
+}
+function demoReset(){
+document.getElementById('demo-menu').classList.remove('on');
+if(!confirm('重置所有演示数据并刷新页面？'))return;
+localStorage.removeItem('campuscycle_v2');
+location.reload();
+}
+
+// ============ 成交粒子动画 ============
+function confetti(){
+const app=document.getElementById('app');
+const colors=['#2DB84B','#FF8C42','#42A5F5','#AB47BC','#FFD54F','#FF4757'];
+for(let i=0;i<32;i++){
+const c=document.createElement('div');
+c.className='confetti';
+c.style.left=(10+Math.random()*80)+'%';
+c.style.top=(5+Math.random()*15)+'%';
+c.style.background=colors[i%colors.length];
+c.style.animationDelay=(Math.random()*0.3)+'s';
+c.style.width=c.style.height=(5+Math.random()*6)+'px';
+app.appendChild(c);
+setTimeout(()=>c.remove(),1800);
 }
 }
-// Close modal on mask click
-document.querySelectorAll('.modal-mask').forEach(m=>{
-m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')});
+
+// ============ 点击水波纹 ============
+document.addEventListener('click',function(e){
+const r=document.createElement('span');
+r.className='ripple';
+r.style.left=(e.clientX-10)+'px';r.style.top=(e.clientY-10)+'px';
+r.style.width='20px';r.style.height='20px';
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),600);
+});
+// 点遮罩关闭弹窗
+document.querySelectorAll('.modal-mask').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
+// 点空白关闭演示菜单
+document.addEventListener('click',e=>{
+const menu=document.getElementById('demo-menu');
+if(menu.classList.contains('on')&&!menu.contains(e.target)&&!e.target.closest('.demo-fab'))menu.classList.remove('on');
 });
 
-// ========== INIT ==========
-renderCats();renderHome();renderWanted();renderOrders();renderMsgList();
+// ============ 初始化 ============
+renderCats();homeSkeleton();renderWanted();updateBadge();
+setTimeout(checkPriceDrops,1200);
+
 </script>
 </body>
 </html>
